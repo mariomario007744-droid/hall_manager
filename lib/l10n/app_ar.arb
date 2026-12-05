@@ -1,0 +1,18 @@
+{
+  "@@locale": "ar",
+
+  "appName": "قاعة المحاضرات الذكية",
+  "welcomeBack": "أهلاً بعودتك!",
+  "signInSubtitle": "سجّل الدخول لإدارة قاعة المحاضرات الذكية.",
+  "emailAddress": "البريد الإلكتروني",
+  "emailHint": "instructor@university.edu",
+  "password": "كلمة المرور",
+  "show": "إظهار",
+  "hide": "إخفاء",
+  "login": "تسجيل الدخول",
+  "emailEmpty": "البريد الإلكتروني لا يمكن أن يكون فارغاً",
+"emailMissingAt": "يجب أن يحتوي البريد الإلكتروني على @",
+"emailMustEndWithCom": "يجب أن ينتهي البريد الإلكتروني بـ .com",
+"passwordEmpty": "كلمة المرور لا يمكن أن تكون فارغة",
+"passwordTooShort": "يجب أن تكون كلمة المرور {min} أحرف على الأقل"
+}

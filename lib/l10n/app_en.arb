@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+
+  "appName": "SMART LECTURE HALL",
+  "welcomeBack": "Welcome Back!",
+  "signInSubtitle": "Sign in to manage your smart lecture hall.",
+  "emailAddress": "Email Address",
+  "emailHint": "instructor@university.edu",
+  "password": "Password",
+  "show": "Show",
+  "hide": "Hide",
+  "login": "Login",
+  "emailEmpty": "Email cannot be empty",
+"emailMissingAt": "Email must contain @",
+"emailMustEndWithCom": "Email must end with .com",
+"passwordEmpty": "Password cannot be empty",
+"passwordTooShort": "Password must be at least {min} characters long",
+"@passwordTooShort": {
+  "placeholders": {
+    "min": { "type": "int" }
+  }
+}
+}

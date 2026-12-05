@@ -8,7 +8,7 @@ abstract class AppRouter {
       GlobalKey<NavigatorState>(debugLabel: 'root');
   static final GoRouter router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoutePaths.splash,
+    initialLocation: AppRoutePaths.login,
     routes: AppRoutes.routes,
   );
 }
