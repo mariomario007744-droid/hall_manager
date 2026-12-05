@@ -14,5 +14,12 @@
 "emailMissingAt": "يجب أن يحتوي البريد الإلكتروني على @",
 "emailMustEndWithCom": "يجب أن ينتهي البريد الإلكتروني بـ .com",
 "passwordEmpty": "كلمة المرور لا يمكن أن تكون فارغة",
-"passwordTooShort": "يجب أن تكون كلمة المرور {min} أحرف على الأقل"
+"passwordTooShort": "يجب أن تكون كلمة المرور {min} أحرف على الأقل",
+
+
+"navOverview": "نظرة عامة",
+"navDevices": "الأجهزة",
+"navSchedule": "الجدول",
+"navActivity": "النشاط",
+"navSettings": "الإعدادات"
 }

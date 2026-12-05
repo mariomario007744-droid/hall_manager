@@ -52,4 +52,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String passwordTooShort(int min) {
     return 'يجب أن تكون كلمة المرور $min أحرف على الأقل';
   }
+
+  @override
+  String get navOverview => 'نظرة عامة';
+
+  @override
+  String get navDevices => 'الأجهزة';
+
+  @override
+  String get navSchedule => 'الجدول';
+
+  @override
+  String get navActivity => 'النشاط';
+
+  @override
+  String get navSettings => 'الإعدادات';
 }

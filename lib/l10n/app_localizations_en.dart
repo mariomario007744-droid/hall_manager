@@ -52,4 +52,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String passwordTooShort(int min) {
     return 'Password must be at least $min characters long';
   }
+
+  @override
+  String get navOverview => 'Overview';
+
+  @override
+  String get navDevices => 'Devices';
+
+  @override
+  String get navSchedule => 'Schedule';
+
+  @override
+  String get navActivity => 'Activity';
+
+  @override
+  String get navSettings => 'Settings';
 }

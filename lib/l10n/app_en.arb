@@ -19,5 +19,12 @@
   "placeholders": {
     "min": { "type": "int" }
   }
-}
+},
+
+
+"navOverview": "Overview",
+"navDevices": "Devices",
+"navSchedule": "Schedule",
+"navActivity": "Activity",
+"navSettings": "Settings"
 }
