@@ -10,6 +10,48 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get splashTitle => 'Smart Lecture Hall';
+
+  @override
+  String get splashTagline => 'Smarter Spaces, Better Learning.';
+
+  @override
+  String get splashFooter => 'A smarter hall starts here.';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get smarterSpaces => 'SMARTER SPACES';
+
+  @override
+  String get onboardingControlTitle => 'Smart Control';
+
+  @override
+  String get onboardingControlDesc =>
+      'Control all lecture hall devices from one place.';
+
+  @override
+  String get onboardingAutomationTitle => 'Smart Automation';
+
+  @override
+  String get onboardingAutomationDesc =>
+      'Automate lighting and ventilation based on room occupancy.';
+
+  @override
+  String get onboardingMonitoringTitle => 'Live Monitoring';
+
+  @override
+  String get onboardingMonitoringDesc =>
+      'Monitor room conditions and device status in real time.';
+
+  @override
   String get appName => 'SMART LECTURE HALL';
 
   @override

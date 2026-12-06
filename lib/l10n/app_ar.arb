@@ -1,6 +1,22 @@
 {
   "@@locale": "ar",
 
+
+"splashTitle": "قاعة المحاضرات الذكية",
+"splashTagline": "مساحات أذكى، تعلّم أفضل.",
+"splashFooter": "تبدأ القاعة الأذكى من هنا.",
+"skip": "تخطي",
+"next": "التالي",
+"getStarted": "ابدأ الآن",
+"smarterSpaces": "مساحات أذكى",
+"onboardingControlTitle": "تحكم ذكي",
+"onboardingControlDesc": "تحكم في جميع أجهزة القاعة من مكان واحد.",
+"onboardingAutomationTitle": "أتمتة ذكية",
+"onboardingAutomationDesc": "شغّل الإضاءة والتهوية تلقائياً حسب إشغال القاعة.",
+"onboardingMonitoringTitle": "مراقبة مباشرة",
+"onboardingMonitoringDesc": "راقب حالة القاعة والأجهزة لحظة بلحظة.",
+
+
   "appName": "قاعة المحاضرات الذكية",
   "welcomeBack": "أهلاً بعودتك!",
   "signInSubtitle": "سجّل الدخول لإدارة قاعة المحاضرات الذكية.",

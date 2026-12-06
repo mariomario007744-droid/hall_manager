@@ -10,6 +10,47 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get splashTitle => 'قاعة المحاضرات الذكية';
+
+  @override
+  String get splashTagline => 'مساحات أذكى، تعلّم أفضل.';
+
+  @override
+  String get splashFooter => 'تبدأ القاعة الأذكى من هنا.';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get smarterSpaces => 'مساحات أذكى';
+
+  @override
+  String get onboardingControlTitle => 'تحكم ذكي';
+
+  @override
+  String get onboardingControlDesc => 'تحكم في جميع أجهزة القاعة من مكان واحد.';
+
+  @override
+  String get onboardingAutomationTitle => 'أتمتة ذكية';
+
+  @override
+  String get onboardingAutomationDesc =>
+      'شغّل الإضاءة والتهوية تلقائياً حسب إشغال القاعة.';
+
+  @override
+  String get onboardingMonitoringTitle => 'مراقبة مباشرة';
+
+  @override
+  String get onboardingMonitoringDesc =>
+      'راقب حالة القاعة والأجهزة لحظة بلحظة.';
+
+  @override
   String get appName => 'قاعة المحاضرات الذكية';
 
   @override

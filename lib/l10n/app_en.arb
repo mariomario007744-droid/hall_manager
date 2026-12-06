@@ -1,6 +1,22 @@
 {
   "@@locale": "en",
 
+
+"splashTitle": "Smart Lecture Hall",
+"splashTagline": "Smarter Spaces, Better Learning.",
+"splashFooter": "A smarter hall starts here.",
+"skip": "Skip",
+"next": "Next",
+"getStarted": "Get Started",
+"smarterSpaces": "SMARTER SPACES",
+"onboardingControlTitle": "Smart Control",
+"onboardingControlDesc": "Control all lecture hall devices from one place.",
+"onboardingAutomationTitle": "Smart Automation",
+"onboardingAutomationDesc": "Automate lighting and ventilation based on room occupancy.",
+"onboardingMonitoringTitle": "Live Monitoring",
+"onboardingMonitoringDesc": "Monitor room conditions and device status in real time.",
+
+
   "appName": "SMART LECTURE HALL",
   "welcomeBack": "Welcome Back!",
   "signInSubtitle": "Sign in to manage your smart lecture hall.",

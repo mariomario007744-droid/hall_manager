@@ -98,6 +98,84 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @splashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Lecture Hall'**
+  String get splashTitle;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Smarter Spaces, Better Learning.'**
+  String get splashTagline;
+
+  /// No description provided for @splashFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'A smarter hall starts here.'**
+  String get splashFooter;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @smarterSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'SMARTER SPACES'**
+  String get smarterSpaces;
+
+  /// No description provided for @onboardingControlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Control'**
+  String get onboardingControlTitle;
+
+  /// No description provided for @onboardingControlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Control all lecture hall devices from one place.'**
+  String get onboardingControlDesc;
+
+  /// No description provided for @onboardingAutomationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Automation'**
+  String get onboardingAutomationTitle;
+
+  /// No description provided for @onboardingAutomationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Automate lighting and ventilation based on room occupancy.'**
+  String get onboardingAutomationDesc;
+
+  /// No description provided for @onboardingMonitoringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Monitoring'**
+  String get onboardingMonitoringTitle;
+
+  /// No description provided for @onboardingMonitoringDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor room conditions and device status in real time.'**
+  String get onboardingMonitoringDesc;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
