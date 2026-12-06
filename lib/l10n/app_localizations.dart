@@ -211,6 +211,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @roomSystemsRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Room systems are running smoothly.'**
+  String get roomSystemsRunning;
+
+  /// No description provided for @automationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy and sensor thresholds automate selected devices.'**
+  String get automationHint;
+
+  /// No description provided for @simulated.
+  ///
+  /// In en, this message translates to:
+  /// **'SIMULATED'**
+  String get simulated;
+
+  /// No description provided for @fixedMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed mode'**
+  String get fixedMode;
+
+  /// No description provided for @dynamicMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic mode'**
+  String get dynamicMode;
+
+  /// No description provided for @roomClimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Room climate'**
+  String get roomClimate;
+
+  /// No description provided for @updatedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated now'**
+  String get updatedNow;
+
+  /// No description provided for @temperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get temperature;
+
+  /// No description provided for @humidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get humidity;
+
+  /// No description provided for @occupancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy'**
+  String get occupancy;
+
+  /// No description provided for @quickControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick controls'**
+  String get quickControls;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @fixedModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Mode'**
+  String get fixedModeTitle;
+
+  /// No description provided for @dynamicModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic Mode'**
+  String get dynamicModeTitle;
+
+  /// No description provided for @fixedModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your settings. Your control.'**
+  String get fixedModeSubtitle;
+
+  /// No description provided for @dynamicModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A smarter room, automatically.'**
+  String get dynamicModeSubtitle;
+
+  /// No description provided for @fixedModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices stay at your chosen settings until you change them.'**
+  String get fixedModeHint;
+
+  /// No description provided for @manualControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual controls'**
+  String get manualControls;
+
+  /// No description provided for @automationRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation rules'**
+  String get automationRules;
+
+  /// No description provided for @activeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active'**
+  String activeCount(int count);
+
+  /// No description provided for @brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get brightness;
+
+  /// No description provided for @fixedModeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic sensor rules are paused in fixed mode. Controls are simulated.'**
+  String get fixedModeNote;
+
+  /// No description provided for @dynamicModeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor readings and automated actions are simulated. No real hardware is connected.'**
+  String get dynamicModeNote;
 }
 
 class _AppLocalizationsDelegate

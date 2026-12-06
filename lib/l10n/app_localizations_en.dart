@@ -67,4 +67,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get roomSystemsRunning => 'Room systems are running smoothly.';
+
+  @override
+  String get automationHint =>
+      'Occupancy and sensor thresholds automate selected devices.';
+
+  @override
+  String get simulated => 'SIMULATED';
+
+  @override
+  String get fixedMode => 'Fixed mode';
+
+  @override
+  String get dynamicMode => 'Dynamic mode';
+
+  @override
+  String get roomClimate => 'Room climate';
+
+  @override
+  String get updatedNow => 'Updated now';
+
+  @override
+  String get temperature => 'Temperature';
+
+  @override
+  String get humidity => 'Humidity';
+
+  @override
+  String get occupancy => 'Occupancy';
+
+  @override
+  String get quickControls => 'Quick controls';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get fixedModeTitle => 'Fixed Mode';
+
+  @override
+  String get dynamicModeTitle => 'Dynamic Mode';
+
+  @override
+  String get fixedModeSubtitle => 'Your settings. Your control.';
+
+  @override
+  String get dynamicModeSubtitle => 'A smarter room, automatically.';
+
+  @override
+  String get fixedModeHint =>
+      'Devices stay at your chosen settings until you change them.';
+
+  @override
+  String get manualControls => 'Manual controls';
+
+  @override
+  String get automationRules => 'Automation rules';
+
+  @override
+  String activeCount(int count) {
+    return '$count active';
+  }
+
+  @override
+  String get brightness => 'Brightness';
+
+  @override
+  String get fixedModeNote =>
+      'Automatic sensor rules are paused in fixed mode. Controls are simulated.';
+
+  @override
+  String get dynamicModeNote =>
+      'Sensor readings and automated actions are simulated. No real hardware is connected.';
 }

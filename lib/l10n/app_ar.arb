@@ -21,5 +21,31 @@
 "navDevices": "الأجهزة",
 "navSchedule": "الجدول",
 "navActivity": "النشاط",
-"navSettings": "الإعدادات"
+"navSettings": "الإعدادات",
+
+
+"goodMorning": "صباح الخير",
+"roomSystemsRunning": "أنظمة القاعة تعمل بسلاسة.",
+"automationHint": "تقوم قراءات الإشغال والحساسات بتشغيل الأجهزة المحددة تلقائياً.",
+"simulated": "محاكاة",
+"fixedMode": "الوضع الثابت",
+"dynamicMode": "الوضع الديناميكي",
+"roomClimate": "مناخ القاعة",
+"updatedNow": "تم التحديث الآن",
+"temperature": "درجة الحرارة",
+"humidity": "الرطوبة",
+"occupancy": "الإشغال",
+"quickControls": "التحكم السريع",
+"viewAll": "عرض الكل",
+"fixedModeTitle": "الوضع الثابت",
+"dynamicModeTitle": "الوضع الديناميكي",
+"fixedModeSubtitle": "إعداداتك. تحكمك.",
+"dynamicModeSubtitle": "قاعة أذكى، بشكل تلقائي.",
+"fixedModeHint": "تبقى الأجهزة على الإعدادات التي اخترتها حتى تغيّرها.",
+"manualControls": "التحكم اليدوي",
+"automationRules": "قواعد الأتمتة",
+"activeCount": "{count} مفعّلة",
+"brightness": "السطوع",
+"fixedModeNote": "قواعد الحساسات التلقائية متوقفة في الوضع الثابت. عناصر التحكم محاكاة.",
+"dynamicModeNote": "قراءات الحساسات والإجراءات التلقائية محاكاة. لا يوجد جهاز حقيقي متصل."
 }

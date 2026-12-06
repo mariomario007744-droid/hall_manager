@@ -67,4 +67,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get roomSystemsRunning => 'أنظمة القاعة تعمل بسلاسة.';
+
+  @override
+  String get automationHint =>
+      'تقوم قراءات الإشغال والحساسات بتشغيل الأجهزة المحددة تلقائياً.';
+
+  @override
+  String get simulated => 'محاكاة';
+
+  @override
+  String get fixedMode => 'الوضع الثابت';
+
+  @override
+  String get dynamicMode => 'الوضع الديناميكي';
+
+  @override
+  String get roomClimate => 'مناخ القاعة';
+
+  @override
+  String get updatedNow => 'تم التحديث الآن';
+
+  @override
+  String get temperature => 'درجة الحرارة';
+
+  @override
+  String get humidity => 'الرطوبة';
+
+  @override
+  String get occupancy => 'الإشغال';
+
+  @override
+  String get quickControls => 'التحكم السريع';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get fixedModeTitle => 'الوضع الثابت';
+
+  @override
+  String get dynamicModeTitle => 'الوضع الديناميكي';
+
+  @override
+  String get fixedModeSubtitle => 'إعداداتك. تحكمك.';
+
+  @override
+  String get dynamicModeSubtitle => 'قاعة أذكى، بشكل تلقائي.';
+
+  @override
+  String get fixedModeHint =>
+      'تبقى الأجهزة على الإعدادات التي اخترتها حتى تغيّرها.';
+
+  @override
+  String get manualControls => 'التحكم اليدوي';
+
+  @override
+  String get automationRules => 'قواعد الأتمتة';
+
+  @override
+  String activeCount(int count) {
+    return '$count مفعّلة';
+  }
+
+  @override
+  String get brightness => 'السطوع';
+
+  @override
+  String get fixedModeNote =>
+      'قواعد الحساسات التلقائية متوقفة في الوضع الثابت. عناصر التحكم محاكاة.';
+
+  @override
+  String get dynamicModeNote =>
+      'قراءات الحساسات والإجراءات التلقائية محاكاة. لا يوجد جهاز حقيقي متصل.';
 }

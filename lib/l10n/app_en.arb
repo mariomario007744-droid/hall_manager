@@ -26,5 +26,33 @@
 "navDevices": "Devices",
 "navSchedule": "Schedule",
 "navActivity": "Activity",
-"navSettings": "Settings"
+"navSettings": "Settings",
+
+"goodMorning": "Good morning",
+"roomSystemsRunning": "Room systems are running smoothly.",
+"automationHint": "Occupancy and sensor thresholds automate selected devices.",
+"simulated": "SIMULATED",
+"fixedMode": "Fixed mode",
+"dynamicMode": "Dynamic mode",
+"roomClimate": "Room climate",
+"updatedNow": "Updated now",
+"temperature": "Temperature",
+"humidity": "Humidity",
+"occupancy": "Occupancy",
+"quickControls": "Quick controls",
+"viewAll": "View all",
+"fixedModeTitle": "Fixed Mode",
+"dynamicModeTitle": "Dynamic Mode",
+"fixedModeSubtitle": "Your settings. Your control.",
+"dynamicModeSubtitle": "A smarter room, automatically.",
+"fixedModeHint": "Devices stay at your chosen settings until you change them.",
+"manualControls": "Manual controls",
+"automationRules": "Automation rules",
+"activeCount": "{count} active",
+"@activeCount": {
+  "placeholders": { "count": { "type": "int" } }
+},
+"brightness": "Brightness",
+"fixedModeNote": "Automatic sensor rules are paused in fixed mode. Controls are simulated.",
+"dynamicModeNote": "Sensor readings and automated actions are simulated. No real hardware is connected."
 }
