@@ -1,4 +1,3 @@
-// widgets/notification_button.dart
 import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 

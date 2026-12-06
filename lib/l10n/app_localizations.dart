@@ -433,6 +433,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sensor readings and automated actions are simulated. No real hardware is connected.'**
   String get dynamicModeNote;
+
+  /// No description provided for @lectureHall.
+  ///
+  /// In en, this message translates to:
+  /// **'Lecture hall'**
+  String get lectureHall;
+
+  /// No description provided for @todaysLectures.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s lectures'**
+  String get todaysLectures;
+
+  /// No description provided for @lectures.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures'**
+  String get lectures;
+
+  /// No description provided for @lecturesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lecture} other{{count} lectures}}'**
+  String lecturesCount(int count);
+
+  /// No description provided for @studentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String studentsCount(int count);
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get statusInProgress;
+
+  /// No description provided for @statusUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get statusUpcoming;
+
+  /// No description provided for @statusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get statusNew;
+
+  /// No description provided for @addLecture.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lecture'**
+  String get addLecture;
+
+  /// No description provided for @lectureAddedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lecture added to the schedule'**
+  String get lectureAddedTitle;
+
+  /// No description provided for @lectureSavedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is saved for {time}.'**
+  String lectureSavedFor(String title, String time);
+
+  /// No description provided for @noLecturesForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No lectures scheduled for this day.'**
+  String get noLecturesForDay;
 }
 
 class _AppLocalizationsDelegate

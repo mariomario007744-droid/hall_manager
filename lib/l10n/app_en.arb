@@ -70,5 +70,25 @@
 },
 "brightness": "Brightness",
 "fixedModeNote": "Automatic sensor rules are paused in fixed mode. Controls are simulated.",
-"dynamicModeNote": "Sensor readings and automated actions are simulated. No real hardware is connected."
+"dynamicModeNote": "Sensor readings and automated actions are simulated. No real hardware is connected.",
+
+
+"lectureHall": "Lecture hall",
+"todaysLectures": "Today's lectures",
+"lectures": "Lectures",
+"lecturesCount": "{count, plural, =1{1 lecture} other{{count} lectures}}",
+"@lecturesCount": { "placeholders": { "count": { "type": "int" } } },
+"studentsCount": "{count, plural, =1{1 student} other{{count} students}}",
+"@studentsCount": { "placeholders": { "count": { "type": "int" } } },
+"statusCompleted": "Completed",
+"statusInProgress": "In progress",
+"statusUpcoming": "Upcoming",
+"statusNew": "New",
+"addLecture": "Add lecture",
+"lectureAddedTitle": "Lecture added to the schedule",
+"lectureSavedFor": "{title} is saved for {time}.",
+"@lectureSavedFor": {
+  "placeholders": { "title": { "type": "String" }, "time": { "type": "String" } }
+},
+"noLecturesForDay": "No lectures scheduled for this day."
 }

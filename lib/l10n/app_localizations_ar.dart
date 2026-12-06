@@ -186,4 +186,69 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dynamicModeNote =>
       'قراءات الحساسات والإجراءات التلقائية محاكاة. لا يوجد جهاز حقيقي متصل.';
+
+  @override
+  String get lectureHall => 'القاعة';
+
+  @override
+  String get todaysLectures => 'محاضرات اليوم';
+
+  @override
+  String get lectures => 'المحاضرات';
+
+  @override
+  String lecturesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محاضرة',
+      many: '$count محاضرة',
+      few: '$count محاضرات',
+      two: 'محاضرتان',
+      one: 'محاضرة واحدة',
+      zero: 'لا محاضرات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String studentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طالب',
+      many: '$count طالباً',
+      few: '$count طلاب',
+      two: 'طالبان',
+      one: 'طالب واحد',
+      zero: 'لا طلاب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusCompleted => 'مكتملة';
+
+  @override
+  String get statusInProgress => 'جارية';
+
+  @override
+  String get statusUpcoming => 'قادمة';
+
+  @override
+  String get statusNew => 'جديدة';
+
+  @override
+  String get addLecture => 'إضافة محاضرة';
+
+  @override
+  String get lectureAddedTitle => 'تمت إضافة المحاضرة إلى الجدول';
+
+  @override
+  String lectureSavedFor(String title, String time) {
+    return 'تم حفظ $title الساعة $time.';
+  }
+
+  @override
+  String get noLecturesForDay => 'لا توجد محاضرات في هذا اليوم.';
 }

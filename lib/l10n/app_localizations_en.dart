@@ -187,4 +187,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dynamicModeNote =>
       'Sensor readings and automated actions are simulated. No real hardware is connected.';
+
+  @override
+  String get lectureHall => 'Lecture hall';
+
+  @override
+  String get todaysLectures => 'Today\'s lectures';
+
+  @override
+  String get lectures => 'Lectures';
+
+  @override
+  String lecturesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lectures',
+      one: '1 lecture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String studentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusInProgress => 'In progress';
+
+  @override
+  String get statusUpcoming => 'Upcoming';
+
+  @override
+  String get statusNew => 'New';
+
+  @override
+  String get addLecture => 'Add lecture';
+
+  @override
+  String get lectureAddedTitle => 'Lecture added to the schedule';
+
+  @override
+  String lectureSavedFor(String title, String time) {
+    return '$title is saved for $time.';
+  }
+
+  @override
+  String get noLecturesForDay => 'No lectures scheduled for this day.';
 }

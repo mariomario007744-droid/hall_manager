@@ -5,7 +5,7 @@ import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
 import 'package:hall_manager/features/overview/presentation/controller/hall_mode_cubit/hall_mode_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/hall_mode_cubit/hall_mode_state.dart';
-import 'package:hall_manager/features/overview/presentation/widgets/notification_button.dart';
+import 'package:hall_manager/core/widgets/notification_button.dart';
 
 class OverviewHeader extends StatelessWidget {
   const OverviewHeader({super.key});

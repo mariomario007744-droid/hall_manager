@@ -63,5 +63,20 @@
 "activeCount": "{count} مفعّلة",
 "brightness": "السطوع",
 "fixedModeNote": "قواعد الحساسات التلقائية متوقفة في الوضع الثابت. عناصر التحكم محاكاة.",
-"dynamicModeNote": "قراءات الحساسات والإجراءات التلقائية محاكاة. لا يوجد جهاز حقيقي متصل."
+"dynamicModeNote": "قراءات الحساسات والإجراءات التلقائية محاكاة. لا يوجد جهاز حقيقي متصل.",
+
+
+"lectureHall": "القاعة",
+"todaysLectures": "محاضرات اليوم",
+"lectures": "المحاضرات",
+"lecturesCount": "{count, plural, =0{لا محاضرات} =1{محاضرة واحدة} =2{محاضرتان} few{{count} محاضرات} many{{count} محاضرة} other{{count} محاضرة}}",
+"studentsCount": "{count, plural, =0{لا طلاب} =1{طالب واحد} =2{طالبان} few{{count} طلاب} many{{count} طالباً} other{{count} طالب}}",
+"statusCompleted": "مكتملة",
+"statusInProgress": "جارية",
+"statusUpcoming": "قادمة",
+"statusNew": "جديدة",
+"addLecture": "إضافة محاضرة",
+"lectureAddedTitle": "تمت إضافة المحاضرة إلى الجدول",
+"lectureSavedFor": "تم حفظ {title} الساعة {time}.",
+"noLecturesForDay": "لا توجد محاضرات في هذا اليوم."
 }
