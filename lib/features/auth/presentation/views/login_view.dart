@@ -8,13 +8,20 @@ import 'package:hall_manager/features/auth/presentation/controller/obscure_passw
 import 'package:hall_manager/features/auth/presentation/widgets/login_form_card.dart';
 import 'package:hall_manager/features/auth/presentation/widgets/login_header.dart';
 
-class LoginView extends StatelessWidget {
-   LoginView({super.key});
+class LoginView extends StatefulWidget {
+  const LoginView({super.key});
+
+  @override
+  State<LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends State<LoginView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (BuildContext context) => ObscurePasswordCubit(),
+      create: (_) => ObscurePasswordCubit(),
       child: Scaffold(
         body: SafeArea(
           child: Form(
@@ -35,7 +42,9 @@ class LoginView extends StatelessWidget {
                         const SizedBox(height: 24),
                         CustomButton(
                           onPressed: () {
-                            if (!_formKey.currentState!.validate()) return;
+                            if (!(_formKey.currentState?.validate() ?? false)) {
+                              return;
+                            }
                             context.goNamed(AppRouteNames.overview);
                           },
                           text: context.l10n.login,
