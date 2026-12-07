@@ -8,9 +8,14 @@ import 'package:hall_manager/features/settings/presentation/views/profile_view.d
 import 'package:hall_manager/features/settings/presentation/widgets/settings_section.dart';
 import 'package:hall_manager/features/settings/presentation/widgets/settings_tile.dart';
 
-class AccountSupportView extends StatelessWidget {
+class AccountSupportView extends StatefulWidget {
   const AccountSupportView({super.key});
 
+  @override
+  State<AccountSupportView> createState() => _AccountSupportViewState();
+}
+
+class _AccountSupportViewState extends State<AccountSupportView> {
   @override
   Widget build(BuildContext context) {
     final canPop = Navigator.of(context).canPop();
@@ -110,7 +115,7 @@ class AccountSupportView extends StatelessWidget {
                     title: 'Permissions',
                     subtitle: 'Admin and Instructor access',
                     icon: Icons.shield_outlined,
-                    onTap: () {},
+                    onTap: () => _showPermissionsSheet(context),
                   ),
                 ],
               ),
@@ -149,7 +154,7 @@ class AccountSupportView extends StatelessWidget {
                     title: 'Notifications',
                     subtitle: 'Room alerts and lecture reminders',
                     icon: Icons.notifications_none_rounded,
-                    onTap: () {},
+                    onTap: () => _showNotificationsOptionsSheet(context),
                   ),
                 ],
               ),
@@ -177,6 +182,202 @@ class AccountSupportView extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  void _showPermissionsSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.border,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Permissions & Access Level',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 16),
+            _permissionTile(
+              icon: Icons.person_outline_rounded,
+              title: 'Instructor Role',
+              description:
+                  'View lecture room status, override climate & lighting controls.',
+            ),
+            _permissionTile(
+              icon: Icons.admin_panel_settings_outlined,
+              title: 'Admin Access',
+              description:
+                  'Create and modify smart automation rules and device parameters.',
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text('Got it'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _permissionTile({
+    required IconData icon,
+    required String title,
+    required String description,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF0EDFF),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: AppColors.primary, size: 22),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  description,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showNotificationsOptionsSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setSheetState) {
+          bool reminders = true;
+          bool alerts = true;
+          return Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.border,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Notification Preferences',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SwitchListTile(
+                  title: const Text('Lecture Reminders'),
+                  subtitle: const Text('Get notified 15 mins before lectures start'),
+                  value: reminders,
+                  activeTrackColor: AppColors.primary,
+                  onChanged: (v) => setSheetState(() => reminders = v),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  title: const Text('Room System Alerts'),
+                  subtitle: const Text('High occupancy & climate warnings'),
+                  value: alerts,
+                  activeTrackColor: AppColors.primary,
+                  onChanged: (v) => setSheetState(() => alerts = v),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Notification preferences saved'),
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    child: const Text('Save preferences'),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
