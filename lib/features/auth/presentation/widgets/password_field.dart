@@ -7,13 +7,14 @@ import 'package:hall_manager/core/utils/validations.dart';
 import 'package:hall_manager/features/auth/presentation/controller/obscure_password_cubit/obscure_password_cubit.dart';
 
 class PasswordField extends StatelessWidget {
-  const PasswordField({super.key});
-
+  const PasswordField({super.key, required this.controller});
+  final TextEditingController controller;
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ObscurePasswordCubit, bool>(
       builder: (context, obscure) {
         return TextFormField(
+          controller: controller,
           obscureText: obscure,
           textInputAction: TextInputAction.done,
           validator: (v) => Validations.password(value: v, l10n: context.l10n),

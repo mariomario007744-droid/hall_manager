@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/widgets/custom_text_form_field.dart';
 import 'package:hall_manager/core/widgets/labeled_field.dart';
+import 'package:hall_manager/features/auth/presentation/controller/login_cubit/login_cubit.dart';
 import 'package:hall_manager/features/auth/presentation/widgets/password_field.dart';
 
 class LoginFormCard extends StatelessWidget {
@@ -20,11 +22,15 @@ class LoginFormCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             LabeledField(label: context.l10n.emailAddress),
-            const CustomTextFormField(),
+            CustomTextFormField(
+              controller: context.read<LoginCubit>().emailController,
+            ),
             const SizedBox(height: 16),
             LabeledField(label: context.l10n.password),
             const SizedBox(height: 16),
-            const PasswordField(),
+            PasswordField(
+              controller: context.read<LoginCubit>().passwordController,
+            ),
           ],
         ),
       ),

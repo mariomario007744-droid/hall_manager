@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "203736807760",
+    "firebase_url": "https://smart-lecture-hall-default-rtdb.firebaseio.com",
+    "project_id": "smart-lecture-hall",
+    "storage_bucket": "smart-lecture-hall.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203736807760:android:8e0a5b43e641404258d455",
+        "android_client_info": {
+          "package_name": "com.example.hall_manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAD2RFF10PHQxnlvis03fYIKWGX2R4agLM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

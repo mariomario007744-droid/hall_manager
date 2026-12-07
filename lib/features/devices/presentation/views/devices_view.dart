@@ -5,7 +5,6 @@ import 'package:hall_manager/features/devices/presentation/views/device_details_
 import 'package:hall_manager/features/devices/presentation/views/emergency_control_view.dart';
 import 'package:hall_manager/features/devices/presentation/views/room_selection_view.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/device_card.dart';
-import 'package:hall_manager/features/devices/presentation/widgets/device_header.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/emergency_warning.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/room_card.dart';
 
