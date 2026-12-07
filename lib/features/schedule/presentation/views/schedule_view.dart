@@ -6,7 +6,6 @@ import 'package:hall_manager/features/schedule/presentation/controller/lectures_
 import 'package:hall_manager/features/schedule/presentation/controller/saved_banner_cubit/saved_banner_cubit.dart';
 import 'package:hall_manager/features/schedule/presentation/controller/selected_date_cubit/selected_date_cubit.dart';
 import 'package:hall_manager/features/schedule/presentation/controller/selected_hall_cubit/selected_hall_cubit.dart';
-import 'package:hall_manager/features/schedule/presentation/widgets/add_lecture_button.dart';
 import 'package:hall_manager/features/schedule/presentation/widgets/hall_dropdown.dart';
 import 'package:hall_manager/features/schedule/presentation/widgets/lecture_saved_banner.dart';
 import 'package:hall_manager/features/schedule/presentation/widgets/lectures_section.dart';
@@ -36,7 +35,7 @@ class ScheduleView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ScreenHeader(title: context.l10n.navSchedule),
+              ScreenHeader(title: context.l10n.navSchedule, onNotificationsTap: () {  },),
               const SizedBox(height: 20),
               const HallDropdown(),
               const SizedBox(height: 20),

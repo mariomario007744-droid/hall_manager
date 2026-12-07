@@ -5,7 +5,7 @@ import 'package:hall_manager/core/utils/text_style.dart';
 import 'package:hall_manager/core/widgets/notification_button.dart';
 
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, required this.title, this.onNotificationsTap});
+  const ScreenHeader({super.key, required this.title,required this.onNotificationsTap});
 
   final String title;
   final VoidCallback? onNotificationsTap;

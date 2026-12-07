@@ -7,6 +7,11 @@ static const String onboarding = "onboarding";
   static const String schedule = "schedule";
   static const String activity = "activity";
   static const String settings = "settings";
+  static const String accountSupport = "accountSupport";
+  static const String profile = "profile";
+  static const String editProfile = "editProfile";
+  static const String helpSupport = "helpSupport";
+
 }
 
 abstract class AppRoutePaths {
@@ -18,4 +23,9 @@ abstract class AppRoutePaths {
   static const String schedule = "/schedule";
   static const String activity = "/activity";
   static const String settings = "/settings";
+  static const String accountSupport = "/account-support";
+  static const String profile = "/profile";
+  static const String editProfile = "/edit-profile";
+  static const String helpSupport = "/help-support";
+
 }
