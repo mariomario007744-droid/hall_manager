@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/widgets/screen_header.dart';
+import 'package:hall_manager/features/activity/presentation/views/notifications_view.dart';
 import 'package:hall_manager/features/devices/presentation/views/device_details_view.dart';
 import 'package:hall_manager/features/devices/presentation/views/emergency_control_view.dart';
 import 'package:hall_manager/features/devices/presentation/views/room_selection_view.dart';
@@ -148,9 +149,13 @@ class _DevicesViewState extends State<DevicesView> {
                 children: [
                   ScreenHeader(
                     title: 'Devices',
-                    onNotificationsTap: () => _navigateTo(const EmergencyControlView()),
+                    onNotificationsTap: () => showNotificationsSheet(context),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
+                  _EmergencyControlCard(
+                    onTap: () => _navigateTo(const EmergencyControlView()),
+                  ),
+                  const SizedBox(height: 16),
                   RoomCard(
                     roomName: 'Hall A-204',
                     totalDevices: _devices.length,
@@ -187,6 +192,106 @@ class _DevicesViewState extends State<DevicesView> {
                   const EmergencyWarning(),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmergencyControlCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _EmergencyControlCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF0F3),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFFFD0D8), width: 1),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(18),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: AppColors.error,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Center(
+                    child: Icon(
+                      Icons.bolt_rounded,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Emergency control',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      SizedBox(height: 2),
+                      Text(
+                        'Instant shutdown & safety controls for Hall A-204',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFFFD0D8)),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Control',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.error,
+                        ),
+                      ),
+                      SizedBox(width: 4),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 16,
+                        color: AppColors.error,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
