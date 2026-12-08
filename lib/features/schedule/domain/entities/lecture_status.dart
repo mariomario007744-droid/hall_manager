@@ -1,0 +1,1 @@
+enum LectureStatus { completed, inProgress, upcoming }
