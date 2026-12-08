@@ -122,9 +122,7 @@ class _DeviceDetailsViewState extends State<DeviceDetailsView> {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          '$preset preset applied',
-        ),
+        content: Text('$preset preset applied'),
         duration: const Duration(seconds: 1),
       ),
     );
@@ -187,89 +185,491 @@ class _DeviceDetailsViewState extends State<DeviceDetailsView> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 700),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SubHeader(title: 'Device details'),
+                  const SizedBox(height: 20),
+                  _DeviceHeaderBanner(
+                    deviceName: widget.deviceName,
+                    category: widget.category,
+                    deviceCode: _deviceCode,
+                    deviceIcon: _deviceIcon,
+                    isVentilation: _isVentilation,
+                    isDoorLock: _isDoorLock,
+                    isOn: _isOn,
+                  ),
+                  const SizedBox(height: 24),
+                  const Text(
+                    'Controls',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _DeviceControlCard(
+                    isDoorLock: _isDoorLock,
+                    isOn: _isOn,
+                    controlLabel: _controlLabel,
+                    formattedLevelDisplay: _formattedLevelDisplay,
+                    levelValue: _levelValue,
+                    presets: presets,
+                    selectedPreset: _selectedPreset,
+                    presetDescription: _getPresetDescription(_selectedPreset),
+                    onPowerChanged: (val) {
+                      setState(() {
+                        _isOn = val;
+                        if (_isOn && _levelValue == 0) {
+                          _levelValue = 68.0;
+                        }
+                      });
+                    },
+                    onLevelChanged: (val) => setState(() => _levelValue = val),
+                    onPresetApplied: _applyPreset,
+                  ),
+                  const SizedBox(height: 24),
+                  const Text(
+                    'Activity',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _DeviceHistoryCard(
+                    isDoorLock: _isDoorLock,
+                    onTap: _openDeviceHistory,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DeviceHeaderBanner extends StatelessWidget {
+  final String deviceName;
+  final String category;
+  final String deviceCode;
+  final IconData deviceIcon;
+  final bool isVentilation;
+  final bool isDoorLock;
+  final bool isOn;
+
+  const _DeviceHeaderBanner({
+    required this.deviceName,
+    required this.category,
+    required this.deviceCode,
+    required this.deviceIcon,
+    required this.isVentilation,
+    required this.isDoorLock,
+    required this.isOn,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F0FF),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              const SubHeader(title: 'Device details'),
-              const SizedBox(height: 20),
               Container(
-                padding: const EdgeInsets.all(18),
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Center(
+                  child: isVentilation
+                      ? const FanIcon(size: 24, color: Colors.white)
+                      : Icon(
+                          deviceIcon,
+                          color: Colors.white,
+                          size: 24,
+                        ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  deviceName,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: isDoorLock
+                      ? (isOn ? const Color(0xFFE8F8F2) : const Color(0xFFFFF0F3))
+                      : (isOn ? const Color(0xFFE8F8F2) : const Color(0xFFF0F1F5)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  isDoorLock
+                      ? (isOn ? 'Secured' : 'Unlocked')
+                      : (isOn ? 'Online' : 'Offline'),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: isDoorLock
+                        ? (isOn ? const Color(0xFF08775C) : AppColors.error)
+                        : (isOn ? const Color(0xFF08775C) : AppColors.textHint),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Hall A-204 · $category · $deviceCode',
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DeviceControlCard extends StatelessWidget {
+  final bool isDoorLock;
+  final bool isOn;
+  final String controlLabel;
+  final String formattedLevelDisplay;
+  final double levelValue;
+  final List<String> presets;
+  final String selectedPreset;
+  final String presetDescription;
+  final ValueChanged<bool> onPowerChanged;
+  final ValueChanged<double> onLevelChanged;
+  final ValueChanged<String> onPresetApplied;
+
+  const _DeviceControlCard({
+    required this.isDoorLock,
+    required this.isOn,
+    required this.controlLabel,
+    required this.formattedLevelDisplay,
+    required this.levelValue,
+    required this.presets,
+    required this.selectedPreset,
+    required this.presetDescription,
+    required this.onPowerChanged,
+    required this.onLevelChanged,
+    required this.onPresetApplied,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border, width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isDoorLock) ...[
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF3F0FF),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.lock_rounded,
+                    color: AppColors.primary,
+                    size: 22,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Door Lock State',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        isOn ? 'Secured & locked' : 'Unlocked',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                DeviceSwitch(
+                  value: isOn,
+                  onChanged: onPowerChanged,
+                ),
+              ],
+            ),
+          ] else ...[
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: isOn ? const Color(0xFFF3F0FF) : const Color(0xFFF0F1F5),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.power_settings_new_rounded,
+                    color: isOn ? AppColors.primary : AppColors.textHint,
+                    size: 22,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Power',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        isOn ? 'Currently on' : 'Currently off',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w400,
+                          color: isOn ? AppColors.textSecondary : AppColors.textHint,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                DeviceSwitch(
+                  value: isOn,
+                  onChanged: onPowerChanged,
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  controlLabel,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: isOn ? AppColors.textPrimary : AppColors.textHint,
+                  ),
+                ),
+                Text(
+                  formattedLevelDisplay,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: isOn ? AppColors.primary : AppColors.textHint,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                trackHeight: 8,
+                activeTrackColor: isOn ? AppColors.primary : const Color(0xFFDCDFEA),
+                inactiveTrackColor: const Color(0xFFF0EDFF),
+                thumbColor: isOn ? AppColors.primary : const Color(0xFFB0B5C6),
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+              ),
+              child: Slider(
+                value: isOn ? levelValue : 0.0,
+                min: 0,
+                max: 100,
+                onChanged: isOn ? onLevelChanged : null,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Preset',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: isOn ? AppColors.textPrimary : AppColors.textHint,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Opacity(
+              opacity: isOn ? 1.0 : 0.5,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF0EDFF),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: presets.map((preset) {
+                    final isSelected = isOn && selectedPreset == preset;
+                    return Expanded(
+                      child: GestureDetector(
+                        onTap: () => onPresetApplied(preset),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          decoration: BoxDecoration(
+                            color: isSelected ? AppColors.primary : Colors.transparent,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            preset,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                              color: isSelected ? Colors.white : AppColors.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: isOn ? const Color(0xFFF3F0FF) : const Color(0xFFF5F6FA),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.tune_rounded,
+                    size: 18,
+                    color: isOn ? AppColors.primary : AppColors.textHint,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      presetDescription,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: isOn ? AppColors.primary : AppColors.textHint,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DeviceHistoryCard extends StatelessWidget {
+  final bool isDoorLock;
+  final VoidCallback onTap;
+
+  const _DeviceHistoryCard({
+    required this.isDoorLock,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border, width: 1),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   color: const Color(0xFFF3F0FF),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(12),
                 ),
+                child: const Icon(
+                  Icons.access_time_rounded,
+                  color: AppColors.primary,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: _isVentilation
-                                ? const FanIcon(size: 24, color: Colors.white)
-                                : Icon(
-                                    _deviceIcon,
-                                    color: Colors.white,
-                                    size: 24,
-                                  ),
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Text(
-                            widget.deviceName,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _isDoorLock
-                                ? (_isOn
-                                    ? const Color(0xFFE8F8F2)
-                                    : const Color(0xFFFFF0F3))
-                                : (_isOn
-                                    ? const Color(0xFFE8F8F2)
-                                    : const Color(0xFFF0F1F5)),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            _isDoorLock
-                                ? (_isOn ? 'Secured' : 'Unlocked')
-                                : (_isOn ? 'Online' : 'Offline'),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: _isDoorLock
-                                  ? (_isOn
-                                      ? const Color(0xFF08775C)
-                                      : AppColors.error)
-                                  : (_isOn
-                                      ? const Color(0xFF08775C)
-                                      : AppColors.textHint),
-                            ),
-                          ),
-                        ),
-                      ],
+                    const Text(
+                      'Device history',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 2),
                     Text(
-                      'Hall A-204 · ${widget.category} · $_deviceCode',
+                      isDoorLock
+                          ? 'Last locked today at 08:55'
+                          : 'Last switched on today at 08:55',
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w400,
@@ -279,367 +679,10 @@ class _DeviceDetailsViewState extends State<DeviceDetailsView> {
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
-              const Text(
-                'Controls',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border, width: 1),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (_isDoorLock) ...[
-                      Row(
-                        children: [
-                          Container(
-                            width: 44,
-                            height: 44,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF3F0FF),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Icon(
-                              Icons.lock_rounded,
-                              color: AppColors.primary,
-                              size: 22,
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Door Lock State',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  _isOn ? 'Secured & locked' : 'Unlocked',
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          DeviceSwitch(
-                            value: _isOn,
-                            onChanged: (val) {
-                              setState(() {
-                                _isOn = val;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ] else ...[
-                      Row(
-                        children: [
-                          Container(
-                            width: 44,
-                            height: 44,
-                            decoration: BoxDecoration(
-                              color: _isOn
-                                  ? const Color(0xFFF3F0FF)
-                                  : const Color(0xFFF0F1F5),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              Icons.power_settings_new_rounded,
-                              color: _isOn
-                                  ? AppColors.primary
-                                  : AppColors.textHint,
-                              size: 22,
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Power',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  _isOn ? 'Currently on' : 'Currently off',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w400,
-                                    color: _isOn
-                                        ? AppColors.textSecondary
-                                        : AppColors.textHint,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          DeviceSwitch(
-                            value: _isOn,
-                            onChanged: (val) {
-                              setState(() {
-                                _isOn = val;
-                                if (_isOn && _levelValue == 0) {
-                                  _levelValue = 68.0;
-                                }
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            _controlLabel,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: _isOn
-                                  ? AppColors.textPrimary
-                                  : AppColors.textHint,
-                            ),
-                          ),
-                          Text(
-                            _formattedLevelDisplay,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: _isOn
-                                  ? AppColors.primary
-                                  : AppColors.textHint,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          trackHeight: 8,
-                          activeTrackColor: _isOn
-                              ? AppColors.primary
-                              : const Color(0xFFDCDFEA),
-                          inactiveTrackColor: const Color(0xFFF0EDFF),
-                          thumbColor: _isOn
-                              ? AppColors.primary
-                              : const Color(0xFFB0B5C6),
-                          thumbShape: const RoundSliderThumbShape(
-                            enabledThumbRadius: 8,
-                          ),
-                          overlayShape: const RoundSliderOverlayShape(
-                            overlayRadius: 16,
-                          ),
-                        ),
-                        child: Slider(
-                          value: _isOn ? _levelValue : 0.0,
-                          min: 0,
-                          max: 100,
-                          onChanged: _isOn
-                              ? (val) {
-                                  setState(() {
-                                    _levelValue = val;
-                                  });
-                                }
-                              : null,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Preset',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: _isOn
-                              ? AppColors.textPrimary
-                              : AppColors.textHint,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Opacity(
-                        opacity: _isOn ? 1.0 : 0.5,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0EDFF),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Row(
-                            children: presets.map((preset) {
-                              final isSelected =
-                                  _isOn && _selectedPreset == preset;
-                              return Expanded(
-                                child: GestureDetector(
-                                  onTap: () => _applyPreset(preset),
-                                  child: AnimatedContainer(
-                                    duration:
-                                        const Duration(milliseconds: 200),
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 10,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? AppColors.primary
-                                          : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Text(
-                                      preset,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: isSelected
-                                            ? FontWeight.w600
-                                            : FontWeight.w500,
-                                        color: isSelected
-                                            ? Colors.white
-                                            : AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: _isOn
-                              ? const Color(0xFFF3F0FF)
-                              : const Color(0xFFF5F6FA),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.tune_rounded,
-                              size: 18,
-                              color: _isOn
-                                  ? AppColors.primary
-                                  : AppColors.textHint,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _getPresetDescription(_selectedPreset),
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  color: _isOn
-                                      ? AppColors.primary
-                                      : AppColors.textHint,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                'Activity',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border, width: 1),
-                ),
-                child: InkWell(
-                  onTap: _openDeviceHistory,
-                  borderRadius: BorderRadius.circular(16),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF3F0FF),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.access_time_rounded,
-                            color: AppColors.primary,
-                            size: 22,
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Device history',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.textPrimary,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                _isDoorLock
-                                    ? 'Last locked today at 08:55'
-                                    : 'Last switched on today at 08:55',
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(
-                          Icons.chevron_right_rounded,
-                          color: AppColors.textHint,
-                          size: 22,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.textHint,
+                size: 22,
               ),
             ],
           ),

@@ -7,6 +7,7 @@ import 'package:hall_manager/features/devices/presentation/views/room_selection_
 import 'package:hall_manager/features/devices/presentation/widgets/device_card.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/emergency_warning.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/room_card.dart';
+
 class DeviceItemData {
   final String id;
   final String name;
@@ -37,10 +38,9 @@ class DevicesView extends StatefulWidget {
 }
 
 class _DevicesViewState extends State<DevicesView> {
+  static const List<String> _categories = ['All devices', 'Lighting', 'Climate'];
+
   String _selectedCategory = 'All devices';
-
-  final List<String> _categories = ['All devices', 'Lighting', 'Climate'];
-
   late final List<DeviceItemData> _devices;
 
   @override
@@ -105,42 +105,28 @@ class _DevicesViewState extends State<DevicesView> {
   }
 
   List<DeviceItemData> get _filteredDevices {
-    if (_selectedCategory == 'All devices') {
-      return _devices;
-    }
-    return _devices
-        .where((device) => device.category == _selectedCategory)
-        .toList();
+    if (_selectedCategory == 'All devices') return _devices;
+    return _devices.where((d) => d.category == _selectedCategory).toList();
   }
 
-  int get _poweredOnCount {
-    return _devices.where((d) => d.isOn).length;
-  }
+  int get _poweredOnCount => _devices.where((d) => d.isOn).length;
 
   void _toggleDevice(DeviceItemData device) {
-    setState(() {
-      device.isOn = !device.isOn;
-    });
+    setState(() => device.isOn = !device.isOn);
   }
 
-  void _openRoomSelection() {
-    Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => const RoomSelectionView()));
-  }
-
-  void _openEmergencyControl() {
-    Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => const EmergencyControlView()));
+  void _navigateTo(Widget targetView) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => targetView),
+    );
   }
 
   void _openDeviceDetails(DeviceItemData device) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => DeviceDetailsView(
-          deviceName: device.name,
-          category: device.category,
-          initialIsOn: device.isOn,
-        ),
+    _navigateTo(
+      DeviceDetailsView(
+        deviceName: device.name,
+        category: device.category,
+        initialIsOn: device.isOn,
       ),
     );
   }
@@ -150,91 +136,39 @@ class _DevicesViewState extends State<DevicesView> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ScreenHeader(
-                title: "Devices",
-                onNotificationsTap: _openEmergencyControl,
-              ),
-
-              const SizedBox(height: 20),
-              RoomCard(
-                roomName: 'Hall A-204',
-                totalDevices: _devices.length,
-                poweredOnCount: _poweredOnCount,
-                onTap: _openRoomSelection,
-                onFilterTap: _openRoomSelection,
-              ),
-              const SizedBox(height: 18),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                child: Row(
-                  children: _categories.map((category) {
-                    final isSelected = _selectedCategory == category;
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _selectedCategory = category;
-                          });
-                        },
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? AppColors.primary
-                                : Colors.white,
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(
-                              color: isSelected
-                                  ? AppColors.primary
-                                  : AppColors.border,
-                              width: 1,
-                            ),
-                          ),
-                          child: Text(
-                            category,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: isSelected
-                                  ? FontWeight.w600
-                                  : FontWeight.w500,
-                              color: isSelected
-                                  ? Colors.white
-                                  : AppColors.textSecondary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Room devices',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
+                  ScreenHeader(
+                    title: 'Devices',
+                    onNotificationsTap: () => _navigateTo(const EmergencyControlView()),
                   ),
-                  GestureDetector(
-                    onTap: () {
+                  const SizedBox(height: 20),
+                  RoomCard(
+                    roomName: 'Hall A-204',
+                    totalDevices: _devices.length,
+                    poweredOnCount: _poweredOnCount,
+                    onTap: () => _navigateTo(const RoomSelectionView()),
+                    onFilterTap: () => _navigateTo(const RoomSelectionView()),
+                  ),
+                  const SizedBox(height: 18),
+                  _CategoryFilterBar(
+                    categories: _categories,
+                    selectedCategory: _selectedCategory,
+                    onCategorySelected: (cat) => setState(() => _selectedCategory = cat),
+                  ),
+                  const SizedBox(height: 24),
+                  _SectionHeader(
+                    title: 'Room devices',
+                    actionText: 'Dynamic mode',
+                    onActionTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Dynamic mode toggled'),
@@ -242,46 +176,158 @@ class _DevicesViewState extends State<DevicesView> {
                         ),
                       );
                     },
-                    child: const Text(
-                      'Dynamic mode',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                      ),
-                    ),
                   ),
+                  const SizedBox(height: 14),
+                  _DevicesGrid(
+                    devices: _filteredDevices,
+                    onToggleDevice: _toggleDevice,
+                    onDeviceTap: _openDeviceDetails,
+                  ),
+                  const SizedBox(height: 24),
+                  const EmergencyWarning(),
                 ],
               ),
-              const SizedBox(height: 14),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 1.25,
-                ),
-                itemCount: _filteredDevices.length,
-                itemBuilder: (context, index) {
-                  final device = _filteredDevices[index];
-                  return DeviceCard(
-                    name: device.name,
-                    statusText: device.currentSubtitle,
-                    isOn: device.isOn,
-                    icon: device.icon,
-                    onChanged: (_) => _toggleDevice(device),
-                    onTap: () => _openDeviceDetails(device),
-                  );
-                },
-              ),
-              const SizedBox(height: 24),
-              const EmergencyWarning(),
-            ],
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CategoryFilterBar extends StatelessWidget {
+  final List<String> categories;
+  final String selectedCategory;
+  final ValueChanged<String> onCategorySelected;
+
+  const _CategoryFilterBar({
+    required this.categories,
+    required this.selectedCategory,
+    required this.onCategorySelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      child: Row(
+        children: categories.map((category) {
+          final isSelected = selectedCategory == category;
+          return Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: InkWell(
+              onTap: () => onCategorySelected(category),
+              borderRadius: BorderRadius.circular(24),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.primary : Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: isSelected ? AppColors.primary : AppColors.border,
+                  ),
+                ),
+                child: Text(
+                  category,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                    color: isSelected ? Colors.white : AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  final String title;
+  final String actionText;
+  final VoidCallback onActionTap;
+
+  const _SectionHeader({
+    required this.title,
+    required this.actionText,
+    required this.onActionTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        InkWell(
+          onTap: onActionTap,
+          borderRadius: BorderRadius.circular(8),
+          child: Text(
+            actionText,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DevicesGrid extends StatelessWidget {
+  final List<DeviceItemData> devices;
+  final ValueChanged<DeviceItemData> onToggleDevice;
+  final ValueChanged<DeviceItemData> onDeviceTap;
+
+  const _DevicesGrid({
+    required this.devices,
+    required this.onToggleDevice,
+    required this.onDeviceTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
+        final childAspectRatio = constraints.maxWidth > 600 ? 1.35 : 1.25;
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: crossAxisCount,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 14,
+            childAspectRatio: childAspectRatio,
+          ),
+          itemCount: devices.length,
+          itemBuilder: (context, index) {
+            final device = devices[index];
+            return DeviceCard(
+              name: device.name,
+              statusText: device.currentSubtitle,
+              isOn: device.isOn,
+              icon: device.icon,
+              onChanged: (_) => onToggleDevice(device),
+              onTap: () => onDeviceTap(device),
+            );
+          },
+        );
+      },
     );
   }
 }

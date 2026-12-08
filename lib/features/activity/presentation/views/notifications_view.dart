@@ -105,213 +105,150 @@ class NotificationsSheetContent extends StatelessWidget {
             color: AppColors.background,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-          child: Column(
-            children: [
-              const SizedBox(height: 12),
-              // Drag handle
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.border,
-                    borderRadius: BorderRadius.circular(2),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 700),
+              child: Column(
+                children: [
+                  const SizedBox(height: 12),
+                  // Drag handle
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: AppColors.border,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Header
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0EDFF),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.notifications_active_rounded,
-                          color: AppColors.primary,
-                          size: 24,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Today's Lectures & Notifications",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                  const SizedBox(height: 16),
+                  // Header
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF0EDFF),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Center(
+                            child: Icon(
+                              Icons.notifications_active_rounded,
+                              color: AppColors.primary,
+                              size: 24,
                             ),
                           ),
-                          SizedBox(height: 2),
-                          Text(
-                            'Dr. Sara Abohashish · Instructor',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        color: AppColors.textHint,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Divider(height: 1, color: AppColors.border),
-              ),
-              // Content list
-              Expanded(
-                child: ListView(
-                  controller: scrollController,
-                  padding: const EdgeInsets.all(20),
-                  children: [
-                    // Section Title: Lectures Today
-                    const Row(
-                      children: [
-                        Icon(
-                          Icons.school_rounded,
-                          size: 18,
-                          color: AppColors.primary,
                         ),
-                        SizedBox(width: 8),
-                        Text(
-                          "Today's Lecture Schedule",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-
-                    // Lecture Cards
-                    ...lectures.map((lecture) => _buildLectureCard(lecture)),
-
-                    const SizedBox(height: 24),
-
-                    // Section Title: System Alerts
-                    const Row(
-                      children: [
-                        Icon(
-                          Icons.bolt_rounded,
-                          size: 18,
-                          color: AppColors.primary,
-                        ),
-                        SizedBox(width: 8),
-                        Text(
-                          "Automated Room Prep & Alerts",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-
-                    // Alert Container
-                    Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.border, width: 1),
-                      ),
-                      child: Column(
-                        children: List.generate(alerts.length, (index) {
-                          final alert = alerts[index];
-                          final isLast = index == alerts.length - 1;
-                          return Column(
+                        const SizedBox(width: 14),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFF0EDFF),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Icon(
-                                        alert.icon,
-                                        size: 18,
-                                        color: AppColors.primary,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            alert.title,
-                                            style: const TextStyle(
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w500,
-                                              color: AppColors.textPrimary,
-                                              height: 1.3,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            alert.timeAgo,
-                                            style: const TextStyle(
-                                              fontSize: 11,
-                                              color: AppColors.textHint,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
+                              Text(
+                                "Today's Lectures & Notifications",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
-                              if (!isLast)
-                                const Divider(height: 1, color: AppColors.border),
+                              SizedBox(height: 2),
+                              Text(
+                                'Dr. Sara Abohashish · Instructor',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
                             ],
-                          );
-                        }),
-                      ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            color: AppColors.textHint,
+                          ),
+                        ),
+                      ],
                     ),
-
-                    const SizedBox(height: 24),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Divider(height: 1, color: AppColors.border),
+                  ),
+                  // Content list
+                  Expanded(
+                    child: ListView(
+                      controller: scrollController,
+                      padding: const EdgeInsets.all(20),
+                      children: [
+                        const _SectionTitle(
+                          icon: Icons.school_rounded,
+                          title: "Today's Lecture Schedule",
+                        ),
+                        const SizedBox(height: 12),
+                        ...lectures.map((l) => _LectureCardItem(lecture: l)),
+                        const SizedBox(height: 24),
+                        const _SectionTitle(
+                          icon: Icons.bolt_rounded,
+                          title: "Automated Room Prep & Alerts",
+                        ),
+                        const SizedBox(height: 12),
+                        _SystemAlertsContainer(alerts: alerts),
+                        const SizedBox(height: 24),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         );
       },
     );
   }
+}
 
-  Widget _buildLectureCard(LectureNotificationModel lecture) {
+class _SectionTitle extends StatelessWidget {
+  final IconData icon;
+  final String title;
+
+  const _SectionTitle({required this.icon, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 18, color: AppColors.primary),
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LectureCardItem extends StatelessWidget {
+  final LectureNotificationModel lecture;
+
+  const _LectureCardItem({required this.lecture});
+
+  @override
+  Widget build(BuildContext context) {
     Color cardBg = AppColors.surface;
     Color borderColor = AppColors.border;
 
@@ -369,13 +306,8 @@ class NotificationsSheetContent extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Countdown / Status Badge
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: lecture.isCompleted
                       ? AppColors.successBg
@@ -423,11 +355,9 @@ class NotificationsSheetContent extends StatelessWidget {
               ),
             ],
           ),
-
           const SizedBox(height: 12),
           const Divider(height: 1, color: AppColors.border),
           const SizedBox(height: 10),
-
           Row(
             children: [
               const Icon(
@@ -447,6 +377,79 @@ class NotificationsSheetContent extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _SystemAlertsContainer extends StatelessWidget {
+  final List<SystemAlertModel> alerts;
+
+  const _SystemAlertsContainer({required this.alerts});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border, width: 1),
+      ),
+      child: Column(
+        children: List.generate(alerts.length, (index) {
+          final alert = alerts[index];
+          final isLast = index == alerts.length - 1;
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF0EDFF),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        alert.icon,
+                        size: 18,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            alert.title,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textPrimary,
+                              height: 1.3,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            alert.timeAgo,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppColors.textHint,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (!isLast) const Divider(height: 1, color: AppColors.border),
+            ],
+          );
+        }),
       ),
     );
   }

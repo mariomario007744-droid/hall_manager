@@ -4,7 +4,7 @@ class SplashCubit extends Cubit<bool> {
   SplashCubit() : super(false);
 
   Future<void> start() async {
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 5));
     if (!isClosed) emit(true);
   }
 }
