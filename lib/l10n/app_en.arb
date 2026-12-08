@@ -90,5 +90,14 @@
 "@lectureSavedFor": {
   "placeholders": { "title": { "type": "String" }, "time": { "type": "String" } }
 },
-"noLecturesForDay": "No lectures scheduled for this day."
+"noLecturesForDay": "No lectures scheduled for this day.",
+
+"controls": "Controls",
+"mainLights": "Main lights",
+"ventilation": "Ventilation",
+"levelLabel": "Level {level}",
+"@levelLabel": { "placeholders": { "level": { "type": "int" } } },
+"levelsCount": "{count} levels",
+"@levelsCount": { "placeholders": { "count": { "type": "int" } } },
+"fixedModeNote": "Devices stay at their current settings. Readings are simulated."
 }
