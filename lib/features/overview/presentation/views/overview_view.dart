@@ -4,7 +4,7 @@ import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/features/overview/presentation/controller/hall_mode_cubit/hall_mode_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/lights_cubit/lights_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/manual_controls_cubit/manual_controls_cubit.dart';
-import 'package:hall_manager/features/overview/presentation/controller/quick_controls_cubit/quick_controls_cubit.dart';
+import 'package:hall_manager/features/overview/presentation/controller/ventilation_cubit/ventilation_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/hall_operating_mode_card.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/overview_body.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/overview_header.dart';
@@ -17,9 +17,10 @@ class OverviewView extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => HallModeCubit(l10n: context.l10n)),
-        BlocProvider(create: (_) => QuickControlsCubit()),
         BlocProvider(create: (_) => LightsCubit()),
         BlocProvider(create: (_) => ManualControlsCubit()),
+            BlocProvider(create: (_) => VentilationCubit()),
+
       ],
       child: SafeArea(
         child: SingleChildScrollView(

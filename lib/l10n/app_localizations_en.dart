@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fixedModeNote =>
-      'Automatic sensor rules are paused in fixed mode. Controls are simulated.';
+      'Devices stay at their current settings. Readings are simulated.';
 
   @override
   String get dynamicModeNote =>
@@ -244,4 +244,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noLecturesForDay => 'No lectures scheduled for this day.';
+
+  @override
+  String get controls => 'Controls';
+
+  @override
+  String get mainLights => 'Main lights';
+
+  @override
+  String get ventilation => 'Ventilation';
+
+  @override
+  String levelLabel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String levelsCount(int count) {
+    return '$count levels';
+  }
 }

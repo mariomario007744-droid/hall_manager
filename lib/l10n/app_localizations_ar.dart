@@ -181,7 +181,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fixedModeNote =>
-      'قواعد الحساسات التلقائية متوقفة في الوضع الثابت. عناصر التحكم محاكاة.';
+      'تبقى الأجهزة على إعداداتها الحالية. القراءات محاكاة.';
 
   @override
   String get dynamicModeNote =>
@@ -251,4 +251,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noLecturesForDay => 'لا توجد محاضرات في هذا اليوم.';
+
+  @override
+  String get controls => 'التحكم';
+
+  @override
+  String get mainLights => 'الإضاءة الرئيسية';
+
+  @override
+  String get ventilation => 'التهوية';
+
+  @override
+  String levelLabel(int level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String levelsCount(int count) {
+    return '$count مستويات';
+  }
 }

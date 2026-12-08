@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixedModeNote.
   ///
   /// In en, this message translates to:
-  /// **'Automatic sensor rules are paused in fixed mode. Controls are simulated.'**
+  /// **'Devices stay at their current settings. Readings are simulated.'**
   String get fixedModeNote;
 
   /// No description provided for @dynamicModeNote.
@@ -511,6 +511,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No lectures scheduled for this day.'**
   String get noLecturesForDay;
+
+  /// No description provided for @controls.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls'**
+  String get controls;
+
+  /// No description provided for @mainLights.
+  ///
+  /// In en, this message translates to:
+  /// **'Main lights'**
+  String get mainLights;
+
+  /// No description provided for @ventilation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ventilation'**
+  String get ventilation;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelLabel(int level);
+
+  /// No description provided for @levelsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} levels'**
+  String levelsCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -1,10 +1,7 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hall_manager/features/overview/presentation/models/lights_state.dart';
+import 'package:hall_manager/features/overview/presentation/controller/level_device_cubit/level_device_cubit.dart';
+import 'package:hall_manager/features/overview/presentation/models/level_device_state.dart';
 
-class LightsCubit extends Cubit<LightsState> {
-  LightsCubit() : super(const LightsState(isOn: true, brightness: 68));
-
-  void toggle() => emit(state.copyWith(isOn: !state.isOn));
-
-  void setBrightness(double value) => emit(state.copyWith(brightness: value));
+class LightsCubit extends LevelDeviceCubit {
+  LightsCubit()
+    : super(const LevelDeviceState(isOn: true, level: 3));
 }

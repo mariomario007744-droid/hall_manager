@@ -78,5 +78,12 @@
 "addLecture": "إضافة محاضرة",
 "lectureAddedTitle": "تمت إضافة المحاضرة إلى الجدول",
 "lectureSavedFor": "تم حفظ {title} الساعة {time}.",
-"noLecturesForDay": "لا توجد محاضرات في هذا اليوم."
+"noLecturesForDay": "لا توجد محاضرات في هذا اليوم.",
+
+"controls": "التحكم",
+"mainLights": "الإضاءة الرئيسية",
+"ventilation": "التهوية",
+"levelLabel": "المستوى {level}",
+"levelsCount": "{count} مستويات",
+"fixedModeNote": "تبقى الأجهزة على إعداداتها الحالية. القراءات محاكاة."
 }
