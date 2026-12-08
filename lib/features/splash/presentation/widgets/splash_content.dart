@@ -1,5 +1,5 @@
 // widgets/splash_content.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';

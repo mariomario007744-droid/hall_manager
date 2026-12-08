@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/widgets/screen_header.dart';
 import 'package:hall_manager/features/devices/presentation/views/device_details_view.dart';
@@ -7,7 +7,6 @@ import 'package:hall_manager/features/devices/presentation/views/room_selection_
 import 'package:hall_manager/features/devices/presentation/widgets/device_card.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/emergency_warning.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/room_card.dart';
-
 class DeviceItemData {
   final String id;
   final String name;

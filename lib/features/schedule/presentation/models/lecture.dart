@@ -1,5 +1,5 @@
 // models/lecture.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hall_manager/features/schedule/presentation/models/lecture_status.dart';
 
 class Lecture {

@@ -1,5 +1,5 @@
 // controller/quick_controls_cubit.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/features/overview/presentation/models/quick_control_item.dart';
 

@@ -1,5 +1,5 @@
 // widgets/quick_control_card.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
 import 'package:hall_manager/features/overview/presentation/models/quick_control_item.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/quick_controls_section.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/room_climate_section.dart';
 
