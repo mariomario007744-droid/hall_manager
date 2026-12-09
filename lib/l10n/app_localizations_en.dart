@@ -244,4 +244,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noLecturesForDay => 'No lectures scheduled for this day.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get noHalls => 'No halls available';
+
+  @override
+  String get scheduleNetworkError =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get scheduleGenericError =>
+      'Something went wrong while loading the schedule.';
 }

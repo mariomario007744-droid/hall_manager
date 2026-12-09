@@ -251,4 +251,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noLecturesForDay => 'لا توجد محاضرات في هذا اليوم.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get noHalls => 'لا توجد قاعات متاحة';
+
+  @override
+  String get scheduleNetworkError => 'تحقق من اتصال الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get scheduleGenericError => 'حدث خطأ أثناء تحميل الجدول.';
 }
