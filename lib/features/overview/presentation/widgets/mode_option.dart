@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
 
 class ModeOption extends StatelessWidget {
-  const ModeOption({super.key, 
+  const ModeOption({
+    super.key,
     required this.label,
     required this.selected,
     required this.onTap,

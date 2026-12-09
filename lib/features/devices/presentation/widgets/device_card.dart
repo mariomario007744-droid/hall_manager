@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/device_switch.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/fan_icon.dart';
@@ -70,17 +70,10 @@ class DeviceCard extends StatelessWidget {
                       child: Center(
                         child: _isVentilation
                             ? FanIcon(size: 22, color: iconColor)
-                            : Icon(
-                                icon,
-                                size: 22,
-                                color: iconColor,
-                              ),
+                            : Icon(icon, size: 22, color: iconColor),
                       ),
                     ),
-                    DeviceSwitch(
-                      value: isOn,
-                      onChanged: onChanged,
-                    ),
+                    DeviceSwitch(value: isOn, onChanged: onChanged),
                   ],
                 ),
                 const SizedBox(height: 16),

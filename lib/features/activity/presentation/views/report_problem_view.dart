@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 
@@ -21,7 +21,7 @@ class _ReportProblemViewState extends State<ReportProblemView> {
     'Device connection',
     'Automation error',
     'Schedule mismatch',
-    'Other issue'
+    'Other issue',
   ];
 
   final List<String> _halls = ['Hall A-204', 'Hall B-101', 'Hall C-302'];
@@ -33,9 +33,7 @@ class _ReportProblemViewState extends State<ReportProblemView> {
       text: 'Projector connection drops',
     );
     _descriptionController = TextEditingController();
-    _emailController = TextEditingController(
-      text: 'lina.ali@university.edu',
-    );
+    _emailController = TextEditingController(text: 'lina.ali@university.edu');
   }
 
   @override
@@ -57,9 +55,7 @@ class _ReportProblemViewState extends State<ReportProblemView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              const SubHeader(
-                title: 'Report a problem',
-              ),
+              const SubHeader(title: 'Report a problem'),
 
               const SizedBox(height: 12),
 
@@ -137,8 +133,9 @@ class _ReportProblemViewState extends State<ReportProblemView> {
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content:
-                            Text('Report submitted successfully. Thank you!'),
+                        content: Text(
+                          'Report submitted successfully. Thank you!',
+                        ),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
@@ -248,10 +245,7 @@ class _ReportProblemViewState extends State<ReportProblemView> {
           ),
           onChanged: onChanged,
           items: items.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
+            return DropdownMenuItem<String>(value: item, child: Text(item));
           }).toList(),
         ),
       ),

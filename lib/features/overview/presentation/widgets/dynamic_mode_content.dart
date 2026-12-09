@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/widgets/info_note.dart';
 import 'package:hall_manager/core/widgets/section_heading.dart';

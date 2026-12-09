@@ -1,12 +1,9 @@
 import 'dart:math' as math;
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/material.dart';
 
 class FanIcon extends StatelessWidget {
-  const FanIcon({
-    super.key,
-    required this.size,
-    required this.color,
-  });
+  const FanIcon({super.key, required this.size, required this.color});
 
   final double size;
   final Color color;
@@ -16,9 +13,7 @@ class FanIcon extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(
-        painter: _FanIconPainter(color: color),
-      ),
+      child: CustomPaint(painter: _FanIconPainter(color: color)),
     );
   }
 }
@@ -46,16 +41,8 @@ class _FanIconPainter extends CustomPainter {
 
       final path = Path();
       path.moveTo(0, 0);
-      path.cubicTo(
-        r * 0.45, -r * 0.15,
-        r * 0.85, -r * 0.55,
-        r * 0.5, -r * 0.9,
-      );
-      path.cubicTo(
-        r * 0.1, -r * 0.85,
-        0, -r * 0.45,
-        0, 0,
-      );
+      path.cubicTo(r * 0.45, -r * 0.15, r * 0.85, -r * 0.55, r * 0.5, -r * 0.9);
+      path.cubicTo(r * 0.1, -r * 0.85, 0, -r * 0.45, 0, 0);
       canvas.drawPath(path, paint);
       canvas.restore();
     }

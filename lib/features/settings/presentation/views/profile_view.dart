@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 import 'package:hall_manager/features/settings/presentation/views/edit_profile_view.dart';
@@ -20,9 +20,7 @@ class ProfileView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              const SubHeader(
-                title: 'Profile',
-              ),
+              const SubHeader(title: 'Profile'),
 
               const SizedBox(height: 20),
 
@@ -107,11 +105,11 @@ class ProfileView extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text('Log out'),
-        content: const Text('Are you sure you want to log out of your account?'),
+        content: const Text(
+          'Are you sure you want to log out of your account?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),

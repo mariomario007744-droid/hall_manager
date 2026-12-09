@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hall_manager/core/di/injection_container.dart';
@@ -29,17 +29,14 @@ class LoginView extends StatelessWidget {
                 backgroundColor: Colors.red,
               ),
             );
-          }else if (state is LoginSuccess) {
+          } else if (state is LoginSuccess) {
             context.goNamed(AppRouteNames.overview);
           }
         },
         child: Scaffold(
-          body: SafeArea(
-            child: LoginBody(formKey: _formKey),
-          ),
+          body: SafeArea(child: LoginBody(formKey: _formKey)),
         ),
       ),
     );
   }
 }
-

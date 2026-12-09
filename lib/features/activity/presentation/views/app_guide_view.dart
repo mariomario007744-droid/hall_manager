@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 import 'package:hall_manager/features/settings/presentation/widgets/settings_section.dart';
@@ -58,9 +58,7 @@ class AppGuideView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              const SubHeader(
-                title: 'App guide',
-              ),
+              const SubHeader(title: 'App guide'),
 
               const SizedBox(height: 12),
 

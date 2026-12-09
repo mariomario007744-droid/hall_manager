@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/widgets/screen_header.dart';
 import 'package:hall_manager/features/activity/presentation/views/notifications_view.dart';
@@ -39,7 +39,11 @@ class DevicesView extends StatefulWidget {
 }
 
 class _DevicesViewState extends State<DevicesView> {
-  static const List<String> _categories = ['All devices', 'Lighting', 'Climate'];
+  static const List<String> _categories = [
+    'All devices',
+    'Lighting',
+    'Climate',
+  ];
 
   String _selectedCategory = 'All devices';
   late final List<DeviceItemData> _devices;
@@ -117,9 +121,7 @@ class _DevicesViewState extends State<DevicesView> {
   }
 
   void _navigateTo(Widget targetView) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => targetView),
-    );
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => targetView));
   }
 
   void _openDeviceDetails(DeviceItemData device) {
@@ -167,7 +169,8 @@ class _DevicesViewState extends State<DevicesView> {
                   _CategoryFilterBar(
                     categories: _categories,
                     selectedCategory: _selectedCategory,
-                    onCategorySelected: (cat) => setState(() => _selectedCategory = cat),
+                    onCategorySelected: (cat) =>
+                        setState(() => _selectedCategory = cat),
                   ),
                   const SizedBox(height: 24),
                   _SectionHeader(
@@ -265,7 +268,10 @@ class _EmergencyControlCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
@@ -326,7 +332,10 @@ class _CategoryFilterBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(24),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: isSelected ? AppColors.primary : Colors.white,
                   borderRadius: BorderRadius.circular(24),

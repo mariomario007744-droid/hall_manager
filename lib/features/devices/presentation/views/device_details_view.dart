@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/views/device_history_view.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/device_switch.dart';
@@ -42,7 +42,8 @@ class _DeviceDetailsViewState extends State<DeviceDetailsView> {
       widget.category.toLowerCase() == 'security';
 
   bool get _isBlinds => widget.deviceName.toLowerCase().contains('blinds');
-  bool get _isVentilation => widget.deviceName.toLowerCase().contains('ventilation');
+  bool get _isVentilation =>
+      widget.deviceName.toLowerCase().contains('ventilation');
   bool get _isAC => widget.deviceName.toLowerCase().contains('air');
 
   List<String> get _defaultPresets {
@@ -171,9 +172,7 @@ class _DeviceDetailsViewState extends State<DeviceDetailsView> {
   void _openDeviceHistory() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => DeviceHistoryView(
-          deviceName: widget.deviceName,
-        ),
+        builder: (_) => DeviceHistoryView(deviceName: widget.deviceName),
       ),
     );
   }
@@ -301,11 +300,7 @@ class _DeviceHeaderBanner extends StatelessWidget {
                 child: Center(
                   child: isVentilation
                       ? const FanIcon(size: 24, color: Colors.white)
-                      : Icon(
-                          deviceIcon,
-                          color: Colors.white,
-                          size: 24,
-                        ),
+                      : Icon(deviceIcon, color: Colors.white, size: 24),
                 ),
               ),
               const SizedBox(width: 14),
@@ -326,8 +321,12 @@ class _DeviceHeaderBanner extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: isDoorLock
-                      ? (isOn ? const Color(0xFFE8F8F2) : const Color(0xFFFFF0F3))
-                      : (isOn ? const Color(0xFFE8F8F2) : const Color(0xFFF0F1F5)),
+                      ? (isOn
+                            ? const Color(0xFFE8F8F2)
+                            : const Color(0xFFFFF0F3))
+                      : (isOn
+                            ? const Color(0xFFE8F8F2)
+                            : const Color(0xFFF0F1F5)),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -440,10 +439,7 @@ class _DeviceControlCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                DeviceSwitch(
-                  value: isOn,
-                  onChanged: onPowerChanged,
-                ),
+                DeviceSwitch(value: isOn, onChanged: onPowerChanged),
               ],
             ),
           ] else ...[
@@ -453,7 +449,9 @@ class _DeviceControlCard extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: isOn ? const Color(0xFFF3F0FF) : const Color(0xFFF0F1F5),
+                    color: isOn
+                        ? const Color(0xFFF3F0FF)
+                        : const Color(0xFFF0F1F5),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -481,16 +479,15 @@ class _DeviceControlCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w400,
-                          color: isOn ? AppColors.textSecondary : AppColors.textHint,
+                          color: isOn
+                              ? AppColors.textSecondary
+                              : AppColors.textHint,
                         ),
                       ),
                     ],
                   ),
                 ),
-                DeviceSwitch(
-                  value: isOn,
-                  onChanged: onPowerChanged,
-                ),
+                DeviceSwitch(value: isOn, onChanged: onPowerChanged),
               ],
             ),
             const SizedBox(height: 20),
@@ -519,7 +516,9 @@ class _DeviceControlCard extends StatelessWidget {
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 8,
-                activeTrackColor: isOn ? AppColors.primary : const Color(0xFFDCDFEA),
+                activeTrackColor: isOn
+                    ? AppColors.primary
+                    : const Color(0xFFDCDFEA),
                 inactiveTrackColor: const Color(0xFFF0EDFF),
                 thumbColor: isOn ? AppColors.primary : const Color(0xFFB0B5C6),
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
@@ -560,7 +559,9 @@ class _DeviceControlCard extends StatelessWidget {
                           duration: const Duration(milliseconds: 200),
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           decoration: BoxDecoration(
-                            color: isSelected ? AppColors.primary : Colors.transparent,
+                            color: isSelected
+                                ? AppColors.primary
+                                : Colors.transparent,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -568,8 +569,12 @@ class _DeviceControlCard extends StatelessWidget {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
-                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                              color: isSelected ? Colors.white : AppColors.textSecondary,
+                              fontWeight: isSelected
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.textSecondary,
                             ),
                           ),
                         ),
@@ -619,10 +624,7 @@ class _DeviceHistoryCard extends StatelessWidget {
   final bool isDoorLock;
   final VoidCallback onTap;
 
-  const _DeviceHistoryCard({
-    required this.isDoorLock,
-    required this.onTap,
-  });
+  const _DeviceHistoryCard({required this.isDoorLock, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

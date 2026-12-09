@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/widgets/app_notification_button.dart';
 import 'package:hall_manager/features/activity/presentation/views/smart_automation_view.dart';
@@ -100,9 +100,7 @@ class AccountSupportView extends StatelessWidget {
                     showDivider: true,
                     onTap: () {
                       Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const ProfileView(),
-                        ),
+                        MaterialPageRoute(builder: (_) => const ProfileView()),
                       );
                     },
                   ),

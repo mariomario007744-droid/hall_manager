@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
@@ -14,10 +14,8 @@ class HallDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-      LabeledField(
-        label: context.l10n.lectureHall,
-      ),
-      BlocBuilder<SelectedHallCubit, Hall>(
+        LabeledField(label: context.l10n.lectureHall),
+        BlocBuilder<SelectedHallCubit, Hall>(
           builder: (context, selected) {
             return Container(
               padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
@@ -51,7 +49,10 @@ class HallDropdown extends StatelessWidget {
                         ),
                         items: [
                           for (final hall in Hall.mock)
-                            DropdownMenuItem(value: hall, child: Text(hall.name)),
+                            DropdownMenuItem(
+                              value: hall,
+                              child: Text(hall.name),
+                            ),
                         ],
                         onChanged: (hall) {
                           if (hall != null) {
@@ -66,7 +67,7 @@ class HallDropdown extends StatelessWidget {
             );
           },
         ),
-      ]
+      ],
     );
   }
 }

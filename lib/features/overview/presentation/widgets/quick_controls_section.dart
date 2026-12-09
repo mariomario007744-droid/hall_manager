@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/features/overview/presentation/controller/quick_controls_cubit/quick_controls_cubit.dart';
@@ -17,8 +17,7 @@ class QuickControlsSection extends StatelessWidget {
         SectionHeading(
           title: context.l10n.quickControls,
           actionLabel: context.l10n.viewAll,
-          onActionTap: () {
-          },
+          onActionTap: () {},
         ),
         const SizedBox(height: 14),
         BlocBuilder<QuickControlsCubit, List<QuickControlItem>>(

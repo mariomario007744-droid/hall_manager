@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/features/overview/presentation/controller/manual_controls_cubit/manual_controls_cubit.dart';

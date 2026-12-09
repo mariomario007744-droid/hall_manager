@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
@@ -29,7 +29,10 @@ class LectureCard extends StatelessWidget {
 
     final (statusLabel, statusColor) = switch (status) {
       LectureStatus.completed => (l10n.statusCompleted, context.extra.textHint),
-      LectureStatus.inProgress => (l10n.statusInProgress, context.extra.success),
+      LectureStatus.inProgress => (
+        l10n.statusInProgress,
+        context.extra.success,
+      ),
       LectureStatus.upcoming => (l10n.statusUpcoming, context.extra.textHint),
       LectureStatus.added => (l10n.statusNew, context.colors.primary),
     };
@@ -54,7 +57,9 @@ class LectureCard extends StatelessWidget {
             children: [
               Text(
                 lecture.timeRange,
-                style: Styles.fontSize12.copyWith(color: context.colors.primary),
+                style: Styles.fontSize12.copyWith(
+                  color: context.colors.primary,
+                ),
               ),
               const Spacer(),
               Text(

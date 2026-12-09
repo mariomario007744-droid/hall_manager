@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 
 class ActivityItem extends StatelessWidget {
@@ -32,11 +32,7 @@ class ActivityItem extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
-              child: Icon(
-                icon,
-                size: 20,
-                color: AppColors.primary,
-              ),
+              child: Icon(icon, size: 20, color: AppColors.primary),
             ),
           ),
           const SizedBox(width: 14),

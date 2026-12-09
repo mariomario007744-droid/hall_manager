@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/widgets/app_notification_button.dart';
 import 'package:hall_manager/features/activity/presentation/views/smart_automation_view.dart';
@@ -81,7 +81,10 @@ class _SettingsViewState extends State<SettingsView> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: AppColors.surface,
-                            border: Border.all(color: AppColors.border, width: 1),
+                            border: Border.all(
+                              color: AppColors.border,
+                              width: 1,
+                            ),
                           ),
                           child: const Center(
                             child: Icon(
@@ -114,9 +117,7 @@ class _SettingsViewState extends State<SettingsView> {
                   icon: Icons.person_outline_rounded,
                   onTap: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const ProfileView(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const ProfileView()),
                     );
                   },
                 ),
@@ -203,7 +204,9 @@ class _SettingsViewState extends State<SettingsView> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            v ? 'Notifications enabled' : 'Notifications disabled',
+                            v
+                                ? 'Notifications enabled'
+                                : 'Notifications disabled',
                           ),
                           behavior: SnackBarBehavior.floating,
                           duration: const Duration(seconds: 2),
@@ -222,7 +225,9 @@ class _SettingsViewState extends State<SettingsView> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            v ? 'Dark appearance enabled' : 'Light appearance enabled',
+                            v
+                                ? 'Dark appearance enabled'
+                                : 'Light appearance enabled',
                           ),
                           behavior: SnackBarBehavior.floating,
                           duration: const Duration(seconds: 2),
@@ -343,10 +348,16 @@ class _SettingsViewState extends State<SettingsView> {
             ),
             const SizedBox(height: 16),
             ListTile(
-              leading: const Icon(Icons.language_rounded, color: AppColors.primary),
+              leading: const Icon(
+                Icons.language_rounded,
+                color: AppColors.primary,
+              ),
               title: const Text('English'),
               trailing: _selectedLanguage == 'English'
-                  ? const Icon(Icons.check_circle_rounded, color: AppColors.primary)
+                  ? const Icon(
+                      Icons.check_circle_rounded,
+                      color: AppColors.primary,
+                    )
                   : null,
               onTap: () {
                 setState(() => _selectedLanguage = 'English');
@@ -354,10 +365,16 @@ class _SettingsViewState extends State<SettingsView> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.language_rounded, color: AppColors.primary),
+              leading: const Icon(
+                Icons.language_rounded,
+                color: AppColors.primary,
+              ),
               title: const Text('العربية (Arabic)'),
               trailing: _selectedLanguage == 'Arabic'
-                  ? const Icon(Icons.check_circle_rounded, color: AppColors.primary)
+                  ? const Icon(
+                      Icons.check_circle_rounded,
+                      color: AppColors.primary,
+                    )
                   : null,
               onTap: () {
                 setState(() => _selectedLanguage = 'Arabic');
@@ -394,10 +411,16 @@ class _SettingsViewState extends State<SettingsView> {
             const SizedBox(height: 16),
             ...modes.map(
               (m) => ListTile(
-                leading: const Icon(Icons.tune_rounded, color: AppColors.primary),
+                leading: const Icon(
+                  Icons.tune_rounded,
+                  color: AppColors.primary,
+                ),
                 title: Text(m),
                 trailing: _operatingMode == m
-                    ? const Icon(Icons.check_circle_rounded, color: AppColors.primary)
+                    ? const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.primary,
+                      )
                     : null,
                 onTap: () {
                   setState(() => _operatingMode = m);
@@ -428,8 +451,9 @@ class _SettingsViewState extends State<SettingsView> {
           ElevatedButton(
             onPressed: () {
               setState(() {
-                _connectionType =
-                    _connectionType == 'Simulated' ? 'Hardware' : 'Simulated';
+                _connectionType = _connectionType == 'Simulated'
+                    ? 'Hardware'
+                    : 'Simulated';
               });
               Navigator.pop(dialogContext);
             },

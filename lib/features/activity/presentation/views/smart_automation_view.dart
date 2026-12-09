@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/activity/presentation/views/edit_automation_view.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
@@ -69,9 +69,7 @@ class _SmartAutomationViewState extends State<SmartAutomationView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              const SubHeader(
-                title: 'Smart automation',
-              ),
+              const SubHeader(title: 'Smart automation'),
 
               const SizedBox(height: 20),
 

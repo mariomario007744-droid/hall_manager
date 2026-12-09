@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/features/schedule/presentation/controller/selected_date_cubit/selected_date_cubit.dart';
 import 'package:hall_manager/features/schedule/presentation/widgets/day_chip.dart';
@@ -10,7 +10,10 @@ class WeekDayStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<SelectedDateCubit, DateTime>(
       builder: (context, selected) {
-        final monday = DateUtils.addDaysToDate(selected, -(selected.weekday - 1));
+        final monday = DateUtils.addDaysToDate(
+          selected,
+          -(selected.weekday - 1),
+        );
 
         return Row(
           children: [
@@ -24,7 +27,8 @@ class WeekDayStrip extends StatelessWidget {
                       date: day,
                       selected: DateUtils.isSameDay(day, selected),
                       hasLectures: day.weekday <= DateTime.friday,
-                      onTap: () => context.read<SelectedDateCubit>().select(day),
+                      onTap: () =>
+                          context.read<SelectedDateCubit>().select(day),
                     );
                   },
                 ),

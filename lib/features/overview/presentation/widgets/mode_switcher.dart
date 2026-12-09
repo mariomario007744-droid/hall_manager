@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
@@ -24,14 +24,12 @@ class ModeSwitcher extends StatelessWidget {
               ModeOption(
                 label: context.l10n.fixedMode,
                 selected: state is HallFixedMode,
-                onTap: () =>
-                    context.read<HallModeCubit>().select(),
+                onTap: () => context.read<HallModeCubit>().select(),
               ),
               ModeOption(
                 label: context.l10n.dynamicMode,
                 selected: state is HallDynamicMode,
-                onTap: () =>
-                    context.read<HallModeCubit>().select(),
+                onTap: () => context.read<HallModeCubit>().select(),
               ),
             ],
           ),
@@ -40,4 +38,3 @@ class ModeSwitcher extends StatelessWidget {
     );
   }
 }
-

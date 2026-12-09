@@ -1,12 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 
 class DeviceSwitch extends StatelessWidget {
-  const DeviceSwitch({
-    super.key,
-    required this.value,
-    required this.onChanged,
-  });
+  const DeviceSwitch({super.key, required this.value, required this.onChanged});
 
   final bool value;
   final ValueChanged<bool> onChanged;

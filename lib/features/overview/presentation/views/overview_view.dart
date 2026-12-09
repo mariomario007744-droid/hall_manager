@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/features/overview/presentation/controller/hall_mode_cubit/hall_mode_cubit.dart';
@@ -19,8 +19,7 @@ class OverviewView extends StatelessWidget {
         BlocProvider(create: (_) => HallModeCubit(l10n: context.l10n)),
         BlocProvider(create: (_) => LightsCubit()),
         BlocProvider(create: (_) => ManualControlsCubit()),
-            BlocProvider(create: (_) => VentilationCubit()),
-
+        BlocProvider(create: (_) => VentilationCubit()),
       ],
       child: SafeArea(
         child: SingleChildScrollView(

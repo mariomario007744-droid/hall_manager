@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/utils/app_assets.dart';
@@ -12,19 +12,13 @@ class LoginHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          context.l10n.appName,
-          style: Styles.fontSize10,
-        ),
+        Text(context.l10n.appName, style: Styles.fontSize10),
         const SizedBox(height: 32),
         SvgPicture.asset(AppAssets.logo),
         const SizedBox(height: 24),
         Text(context.l10n.welcomeBack, style: Styles.fontSize24),
         const SizedBox(height: 4),
-        Text(
-          context.l10n.signInSubtitle,
-          style: Styles.fontSize14,
-        ),
+        Text(context.l10n.signInSubtitle, style: Styles.fontSize14),
       ],
     );
   }

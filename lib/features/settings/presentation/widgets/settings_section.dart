@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 
 class SettingsSection extends StatelessWidget {
@@ -38,10 +38,7 @@ class SettingsSection extends StatelessWidget {
               border: Border.all(color: AppColors.border, width: 1),
             ),
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: children,
-            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: children),
           ),
         ],
       ),

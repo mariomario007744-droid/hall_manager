@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/activity/presentation/views/app_guide_view.dart';
 import 'package:hall_manager/features/activity/presentation/views/report_problem_view.dart';
@@ -21,9 +21,7 @@ class HelpSupportView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              const SubHeader(
-                title: 'Help & support',
-              ),
+              const SubHeader(title: 'Help & support'),
 
               const SizedBox(height: 12),
 
@@ -44,21 +42,18 @@ class HelpSupportView extends StatelessWidget {
                 children: [
                   FaqItem(
                     question: 'How do I switch lecture halls?',
-                    answer:
-                        'Open Room selection from Devices or Settings, pick an available hall, and confirm your choice.',
+                    answer: 'Open Room selection from Devices or Settings, pick an available hall, and confirm your choice.',
                     isInitiallyExpanded: true,
                     showDivider: true,
                   ),
                   FaqItem(
                     question: 'What is Dynamic mode?',
-                    answer:
-                        'Dynamic mode automatically adjusts room temperature, lighting, and ventilation based on current occupancy and scheduled lectures.',
+                    answer: 'Dynamic mode automatically adjusts room temperature, lighting, and ventilation based on current occupancy and scheduled lectures.',
                     showDivider: true,
                   ),
                   FaqItem(
                     question: 'Why is a device offline?',
-                    answer:
-                        'A device may appear offline due to network connection issues, power loss, or maintenance mode. Try resetting the simulation or contacting support.',
+                    answer: 'A device may appear offline due to network connection issues, power loss, or maintenance mode. Try resetting the simulation or contacting support.',
                   ),
                 ],
               ),
@@ -74,9 +69,7 @@ class HelpSupportView extends StatelessWidget {
                     showDivider: true,
                     onTap: () {
                       Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const AppGuideView(),
-                        ),
+                        MaterialPageRoute(builder: (_) => const AppGuideView()),
                       );
                     },
                   ),

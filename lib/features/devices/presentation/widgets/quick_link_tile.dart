@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 
 class QuickLinkTile extends StatelessWidget {
@@ -34,11 +34,7 @@ class QuickLinkTile extends StatelessWidget {
                     color: const Color(0xFFF3F0FF),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    icon,
-                    color: AppColors.primary,
-                    size: 22,
-                  ),
+                  child: Icon(icon, color: AppColors.primary, size: 22),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
@@ -36,9 +36,7 @@ class AppColors {
 
   // Hero
   static const Color heroStart = Color(0xFF26213F);
-  static const Color heroEnd = Color(
-    0xFF3A3160,
-  );
+  static const Color heroEnd = Color(0xFF3A3160);
   static const Color heroSegment = Color(0xFF403A57);
   static const Color heroTextMuted = Color(0xFFB5B0C5);
   static const Color heroAccent = Color(0xFF76E3CC);

@@ -1,12 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/activity/presentation/views/notifications_view.dart';
 
 class AppNotificationButton extends StatelessWidget {
-  const AppNotificationButton({
-    super.key,
-    this.onTap,
-  });
+  const AppNotificationButton({super.key, this.onTap});
 
   final VoidCallback? onTap;
 
@@ -24,10 +21,7 @@ class AppNotificationButton extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Colors.white,
-              border: Border.all(
-                color: AppColors.border,
-                width: 1,
-              ),
+              border: Border.all(color: AppColors.border, width: 1),
             ),
             child: const Center(
               child: Icon(

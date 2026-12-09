@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/widgets/screen_header.dart';
@@ -27,7 +27,7 @@ class ScheduleView extends StatelessWidget {
             hallCubit: context.read<SelectedHallCubit>(),
             dateCubit: context.read<SelectedDateCubit>(),
           ),
-        )
+        ),
       ],
       child: SafeArea(
         child: SingleChildScrollView(
@@ -35,7 +35,10 @@ class ScheduleView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ScreenHeader(title: context.l10n.navSchedule, onNotificationsTap: () {  },),
+              ScreenHeader(
+                title: context.l10n.navSchedule,
+                onNotificationsTap: () {},
+              ),
               const SizedBox(height: 20),
               const HallDropdown(),
               const SizedBox(height: 20),

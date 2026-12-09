@@ -1,12 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 
 class EditAutomationView extends StatefulWidget {
-  const EditAutomationView({
-    super.key,
-    this.initialRuleName,
-  });
+  const EditAutomationView({super.key, this.initialRuleName});
 
   final String? initialRuleName;
 
@@ -29,13 +26,13 @@ class _EditAutomationViewState extends State<EditAutomationView> {
   final List<String> _triggers = [
     'Room temperature',
     'Room presence',
-    'Light intensity'
+    'Light intensity',
   ];
   final List<String> _conditions = ['Above', 'Below', 'Equals'];
   final List<String> _devices = [
     'Air conditioning',
     'Main lights',
-    'Projector'
+    'Projector',
   ];
   final List<String> _actions = ['Turn on', 'Turn off', 'Dim to 50%'];
 
@@ -66,9 +63,7 @@ class _EditAutomationViewState extends State<EditAutomationView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              const SubHeader(
-                title: 'Edit automation rule',
-              ),
+              const SubHeader(title: 'Edit automation rule'),
 
               const SizedBox(height: 24),
 
@@ -389,10 +384,7 @@ class _EditAutomationViewState extends State<EditAutomationView> {
           ),
           onChanged: onChanged,
           items: items.map((item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
+            return DropdownMenuItem<String>(value: item, child: Text(item));
           }).toList(),
         ),
       ),

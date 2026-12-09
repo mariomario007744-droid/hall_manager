@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 
 class LectureNotificationModel {
@@ -81,8 +81,7 @@ class NotificationsSheetContent extends StatelessWidget {
     final List<SystemAlertModel> alerts = [
       SystemAlertModel(
         id: '1',
-        title:
-            'Hall A-204 preset active: Temperature set to 22°C for your upcoming lecture.',
+        title: 'Hall A-204 preset active: Temperature set to 22°C for your upcoming lecture.',
         timeAgo: '15 mins ago',
         icon: Icons.thermostat_rounded,
       ),
@@ -263,7 +262,10 @@ class _LectureCardItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardBg,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: borderColor, width: lecture.isNextUp ? 1.5 : 1),
+        border: Border.all(
+          color: borderColor,
+          width: lecture.isNextUp ? 1.5 : 1,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,20 +309,23 @@ class _LectureCardItem extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: lecture.isCompleted
                       ? AppColors.successBg
                       : lecture.isNextUp
-                          ? const Color(0xFFF0EDFF)
-                          : AppColors.subtle,
+                      ? const Color(0xFFF0EDFF)
+                      : AppColors.subtle,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: lecture.isCompleted
                         ? AppColors.successAccent.withValues(alpha: 0.4)
                         : lecture.isNextUp
-                            ? AppColors.primaryBorder
-                            : AppColors.border,
+                        ? AppColors.primaryBorder
+                        : AppColors.border,
                   ),
                 ),
                 child: Row(
@@ -334,8 +339,8 @@ class _LectureCardItem extends StatelessWidget {
                       color: lecture.isCompleted
                           ? AppColors.success
                           : lecture.isNextUp
-                              ? AppColors.primary
-                              : AppColors.textSecondary,
+                          ? AppColors.primary
+                          : AppColors.textSecondary,
                     ),
                     const SizedBox(width: 4),
                     Text(
@@ -346,8 +351,8 @@ class _LectureCardItem extends StatelessWidget {
                         color: lecture.isCompleted
                             ? AppColors.success
                             : lecture.isNextUp
-                                ? AppColors.primary
-                                : AppColors.textSecondary,
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ],

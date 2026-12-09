@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 
@@ -11,17 +11,17 @@ class EmergencyControlView extends StatelessWidget {
       (
         name: 'Main lights',
         subtitle: 'Powered on',
-        icon: Icons.lightbulb_outline_rounded
+        icon: Icons.lightbulb_outline_rounded,
       ),
       (
         name: 'Ventilation',
         subtitle: 'Powered on',
-        icon: Icons.flash_on_rounded
+        icon: Icons.flash_on_rounded,
       ),
       (
         name: 'Air conditioning',
         subtitle: 'Powered on',
-        icon: Icons.thermostat_outlined
+        icon: Icons.thermostat_outlined,
       ),
     ];
 

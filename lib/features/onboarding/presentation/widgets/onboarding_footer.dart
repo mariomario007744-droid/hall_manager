@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
@@ -21,9 +21,8 @@ class OnboardingFooter extends StatelessWidget {
             PageDots(count: OnboardingCubit.pageCount, index: index),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () => isLast
-                  ? context.goNamed(AppRouteNames.login)
-                  : cubit.next(),
+              onPressed: () =>
+                  isLast ? context.goNamed(AppRouteNames.login) : cubit.next(),
               child: Text(isLast ? context.l10n.getStarted : context.l10n.next),
             ),
           ],

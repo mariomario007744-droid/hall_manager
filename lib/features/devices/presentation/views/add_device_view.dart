@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 
@@ -24,11 +24,7 @@ class _AddDeviceViewState extends State<AddDeviceView> {
   ];
 
   String _selectedHall = 'Hall A-204';
-  static const List<String> _halls = [
-    'Hall A-204',
-    'Hall B-101',
-    'Hall C-302',
-  ];
+  static const List<String> _halls = ['Hall A-204', 'Hall B-101', 'Hall C-302'];
 
   @override
   void dispose() {
@@ -74,7 +70,8 @@ class _AddDeviceViewState extends State<AddDeviceView> {
                     label: 'Device type',
                     value: _selectedDeviceType,
                     items: _deviceTypes,
-                    onChanged: (val) => setState(() => _selectedDeviceType = val),
+                    onChanged: (val) =>
+                        setState(() => _selectedDeviceType = val),
                   ),
                   const SizedBox(height: 16),
                   _DropdownField(
@@ -135,11 +132,7 @@ class _AdminAccessBanner extends StatelessWidget {
       ),
       child: const Row(
         children: [
-          Icon(
-            Icons.shield_outlined,
-            color: AppColors.primary,
-            size: 24,
-          ),
+          Icon(Icons.shield_outlined, color: AppColors.primary, size: 24),
           SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -198,10 +191,7 @@ class _InputField extends StatelessWidget {
         const SizedBox(height: 8),
         TextField(
           controller: controller,
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.textPrimary,
-          ),
+          style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
           decoration: InputDecoration(
             filled: true,
             fillColor: Colors.white,
@@ -215,7 +205,10 @@ class _InputField extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+              borderSide: const BorderSide(
+                color: AppColors.primary,
+                width: 1.5,
+              ),
             ),
           ),
         ),
@@ -286,10 +279,7 @@ class _DropdownField extends StatelessWidget {
                 if (val != null) onChanged(val);
               },
               items: items
-                  .map((t) => DropdownMenuItem(
-                        value: t,
-                        child: Text(t),
-                      ))
+                  .map((t) => DropdownMenuItem(value: t, child: Text(t)))
                   .toList(),
             ),
           ),

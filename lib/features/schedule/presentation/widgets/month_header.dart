@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
@@ -27,10 +27,7 @@ class MonthHeader extends StatelessWidget {
             ),
             IconButton(
               onPressed: context.read<SelectedDateCubit>().previousWeek,
-              icon: Icon(
-                Icons.chevron_left,
-                color: context.extra.textHint,
-              ),
+              icon: Icon(Icons.chevron_left, color: context.extra.textHint),
             ),
             IconButton(
               onPressed: context.read<SelectedDateCubit>().nextWeek,

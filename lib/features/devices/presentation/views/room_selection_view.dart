@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 
@@ -95,7 +95,8 @@ class _RoomSelectionViewState extends State<RoomSelectionView> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: _halls.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 12),
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final hall = _halls[index];
                   final isSelected = hall.id == _selectedHallId;
@@ -145,8 +146,7 @@ class _RoomSelectionViewState extends State<RoomSelectionView> {
                               const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       hall.name,
@@ -217,7 +217,9 @@ class _RoomSelectionViewState extends State<RoomSelectionView> {
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('Selected hall updated to $_selectedHallId'),
+                        content: Text(
+                          'Selected hall updated to $_selectedHallId',
+                        ),
                         duration: const Duration(seconds: 1),
                       ),
                     );

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/features/onboarding/presentation/controller/onboarding_cubit/onboarding_cubit.dart';
@@ -27,8 +27,12 @@ class OnboardingView extends StatelessWidget {
                 Expanded(
                   child: Builder(
                     builder: (context) => PageView.builder(
-                      controller: context.read<OnboardingCubit>().pageController,
-                      onPageChanged: context.read<OnboardingCubit>().onPageChanged,
+                      controller: context
+                          .read<OnboardingCubit>()
+                          .pageController,
+                      onPageChanged: context
+                          .read<OnboardingCubit>()
+                          .onPageChanged,
                       itemCount: pages.length,
                       itemBuilder: (_, i) =>
                           OnboardingPageItem(page: pages[i], number: i + 1),

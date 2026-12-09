@@ -1,5 +1,5 @@
 // models/quick_control_item.dart
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class QuickControlItem {
   final String id;

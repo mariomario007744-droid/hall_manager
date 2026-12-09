@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
 
@@ -20,10 +20,7 @@ class HistoryGroupData {
   final String dateTitle;
   final List<HistoryEventData> events;
 
-  HistoryGroupData({
-    required this.dateTitle,
-    required this.events,
-  });
+  HistoryGroupData({required this.dateTitle, required this.events});
 }
 
 class DeviceHistoryView extends StatefulWidget {
@@ -182,8 +179,7 @@ class _DeviceHistoryViewState extends State<DeviceHistoryView> {
                                       height: 44,
                                       decoration: BoxDecoration(
                                         color: const Color(0xFFF3F0FF),
-                                        borderRadius:
-                                            BorderRadius.circular(12),
+                                        borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: const Icon(
                                         Icons.power_settings_new_rounded,

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
@@ -10,7 +10,7 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
   final Color successAccent;
   final Color successBg;
   final Color errorBorder;
-final Color heroTextMuted;
+  final Color heroTextMuted;
   final Color heroSegment;
   final Color heroAccent;
 

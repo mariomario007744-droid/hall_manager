@@ -1,11 +1,15 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
 import 'package:hall_manager/core/widgets/notification_button.dart';
 
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, required this.title,required this.onNotificationsTap});
+  const ScreenHeader({
+    super.key,
+    required this.title,
+    required this.onNotificationsTap,
+  });
 
   final String title;
   final VoidCallback? onNotificationsTap;

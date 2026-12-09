@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/device_switch.dart';
 import 'package:hall_manager/features/devices/presentation/widgets/fan_icon.dart';
@@ -49,11 +49,7 @@ class DeviceRowItem extends StatelessWidget {
                   child: Center(
                     child: _isVentilation
                         ? const FanIcon(size: 22, color: AppColors.primary)
-                        : Icon(
-                            icon,
-                            color: AppColors.primary,
-                            size: 22,
-                          ),
+                        : Icon(icon, color: AppColors.primary, size: 22),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -82,10 +78,7 @@ class DeviceRowItem extends StatelessWidget {
                     ],
                   ),
                 ),
-                DeviceSwitch(
-                  value: isOn,
-                  onChanged: onChanged,
-                ),
+                DeviceSwitch(value: isOn, onChanged: onChanged),
               ],
             ),
           ),

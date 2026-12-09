@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/widgets/app_notification_button.dart';
 import 'package:hall_manager/features/activity/presentation/views/report_problem_view.dart';
@@ -33,11 +33,7 @@ class ActivityView extends StatefulWidget {
 class _ActivityViewState extends State<ActivityView> {
   String _selectedFilter = 'All activity';
 
-  static const List<String> _filters = [
-    'All activity',
-    'Automation',
-    'Manual',
-  ];
+  static const List<String> _filters = ['All activity', 'Automation', 'Manual'];
 
   late List<ActivityLogData> _activities;
 
@@ -132,7 +128,8 @@ class _ActivityViewState extends State<ActivityView> {
                   _FilterBar(
                     filters: _filters,
                     selectedFilter: _selectedFilter,
-                    onFilterSelected: (f) => setState(() => _selectedFilter = f),
+                    onFilterSelected: (f) =>
+                        setState(() => _selectedFilter = f),
                   ),
                   const SizedBox(height: 24),
                   _SectionHeaderRow(onClearTap: _clearLog),
@@ -207,11 +204,7 @@ class _StatusBannerCard extends StatelessWidget {
       ),
       child: const Row(
         children: [
-          Icon(
-            Icons.show_chart_rounded,
-            size: 28,
-            color: AppColors.primary,
-          ),
+          Icon(Icons.show_chart_rounded, size: 28, color: AppColors.primary),
           SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -342,20 +335,17 @@ class _ActivityLogList extends StatelessWidget {
             )
           : Column(
               mainAxisSize: MainAxisSize.min,
-              children: List.generate(
-                activities.length,
-                (index) {
-                  final item = activities[index];
-                  final isLast = index == activities.length - 1;
-                  return ActivityItem(
-                    title: item.title,
-                    subtitle: item.subtitle,
-                    time: item.time,
-                    icon: item.icon,
-                    showDivider: !isLast,
-                  );
-                },
-              ),
+              children: List.generate(activities.length, (index) {
+                final item = activities[index];
+                final isLast = index == activities.length - 1;
+                return ActivityItem(
+                  title: item.title,
+                  subtitle: item.subtitle,
+                  time: item.time,
+                  icon: item.icon,
+                  showDivider: !isLast,
+                );
+              }),
             ),
     );
   }
@@ -374,11 +364,9 @@ class _ReportProblemCard extends StatelessWidget {
       ),
       child: InkWell(
         onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => const ReportProblemView(),
-            ),
-          );
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const ReportProblemView()));
         },
         borderRadius: BorderRadius.circular(18),
         child: Padding(
@@ -447,11 +435,7 @@ class _FooterNote extends StatelessWidget {
     return const Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          Icons.info_outline_rounded,
-          size: 16,
-          color: AppColors.textHint,
-        ),
+        Icon(Icons.info_outline_rounded, size: 16, color: AppColors.textHint),
         SizedBox(width: 8),
         Expanded(
           child: Text(
