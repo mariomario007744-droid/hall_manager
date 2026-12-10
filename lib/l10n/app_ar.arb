@@ -85,5 +85,10 @@
 "ventilation": "التهوية",
 "levelLabel": "المستوى {level}",
 "levelsCount": "{count} مستويات",
-"fixedModeNote": "تبقى الأجهزة على إعداداتها الحالية. القراءات محاكاة."
+"fixedModeNote": "تبقى الأجهزة على إعداداتها الحالية. القراءات محاكاة.",
+
+"retry": "إعادة المحاولة",
+"noHalls": "لا توجد قاعات متاحة",
+"scheduleNetworkError": "تحقق من اتصال الإنترنت وحاول مرة أخرى.",
+"scheduleGenericError": "حدث خطأ أثناء تحميل الجدول."
 }

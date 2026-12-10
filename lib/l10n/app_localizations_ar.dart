@@ -270,4 +270,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String levelsCount(int count) {
     return '$count مستويات';
   }
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get noHalls => 'لا توجد قاعات متاحة';
+
+  @override
+  String get scheduleNetworkError => 'تحقق من اتصال الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get scheduleGenericError => 'حدث خطأ أثناء تحميل الجدول.';
 }

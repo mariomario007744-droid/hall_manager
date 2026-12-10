@@ -1,78 +1,52 @@
 import 'dart:async';
-
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hall_manager/features/schedule/domain/use_cases/get_lectures_use_case.dart';
+import 'package:hall_manager/features/schedule/presentation/controller/hall_selection_cubit/hall_selection_cubit.dart';
+import 'package:hall_manager/features/schedule/presentation/controller/hall_selection_cubit/hall_selection_state.dart';
+import 'package:hall_manager/features/schedule/presentation/controller/lectures_cubit/lectures_state.dart';
 import 'package:hall_manager/features/schedule/presentation/controller/selected_date_cubit/selected_date_cubit.dart';
-import 'package:hall_manager/features/schedule/presentation/controller/selected_hall_cubit/selected_hall_cubit.dart';
-import 'package:hall_manager/features/schedule/presentation/models/lecture.dart';
-import 'package:hall_manager/features/schedule/presentation/models/lecture_status.dart';
 
-class LecturesCubit extends Cubit<List<Lecture>> {
+class LecturesCubit extends Cubit<LecturesState> {
   LecturesCubit({
-    required SelectedHallCubit hallCubit,
+    required GetLecturesUseCase getLectures,
+    required HallSelectionCubit hallCubit,
     required SelectedDateCubit dateCubit,
-  }) : _hallCubit = hallCubit,
+  }) : _getLectures = getLectures,
+       _hallCubit = hallCubit,
        _dateCubit = dateCubit,
-       super(const []) {
-    _hallSub = hallCubit.stream.listen((_) => _load());
-    _dateSub = dateCubit.stream.listen((_) => _load());
-    _load();
+       super(const LecturesLoading()) {
+    _hallSub = hallCubit.stream.listen((_) => reload());
+    _dateSub = dateCubit.stream.listen((_) => reload());
+    reload();
   }
 
-  final SelectedHallCubit _hallCubit;
+  final GetLecturesUseCase _getLectures;
+  final HallSelectionCubit _hallCubit;
   final SelectedDateCubit _dateCubit;
-  late final StreamSubscription<dynamic> _hallSub;
-  late final StreamSubscription<dynamic> _dateSub;
+  late final StreamSubscription<HallSelectionState> _hallSub;
+  late final StreamSubscription<DateTime> _dateSub;
+  int _requestId = 0;
 
-  void _load() {
-    final hall = _hallCubit.state;
-    final date = _dateCubit.state;
+  Future<void> reload() async {
+    final hall = _hallCubit.selectedHall;
+    if (hall == null) return; // القاعات لسه بتتحمل
 
-    if (date.weekday > DateTime.friday) {
-      emit(const []);
-      return;
-    }
+    final requestId = ++_requestId;
+    emit(const LecturesLoading());
 
-    emit([
-      Lecture(
-        id: '1',
-        title: 'Introduction to Computing',
-        instructor: 'Dr. Sarah Ahmed',
-        hallName: hall.name,
-        studentsCount: 32,
-        start: const TimeOfDay(hour: 9, minute: 0),
-        end: const TimeOfDay(hour: 10, minute: 30),
-        status: LectureStatus.completed,
-      ),
-      Lecture(
-        id: '2',
-        title: 'Data Structures',
-        instructor: 'Dr. Omar Hassan',
-        hallName: hall.name,
-        studentsCount: 18,
-        start: const TimeOfDay(hour: 11, minute: 0),
-        end: const TimeOfDay(hour: 12, minute: 30),
-        status: LectureStatus.inProgress,
-      ),
-      Lecture(
-        id: '3',
-        title: 'Computer Networks',
-        instructor: 'Dr. Lina Ali',
-        hallName: hall.name,
-        studentsCount: 28,
-        start: const TimeOfDay(hour: 14, minute: 0),
-        end: const TimeOfDay(hour: 15, minute: 30),
-        status: LectureStatus.upcoming,
-      ),
-    ]);
+    final result = await _getLectures(hallId: hall.id, date: _dateCubit.state);
+    if (isClosed || requestId != _requestId) return;
+
+    result.fold(
+      (failure) => emit(LecturesError(failure)),
+      (lectures) => emit(LecturesLoaded(lectures)),
+    );
   }
-
-  void addSaved(Lecture lecture) => emit([...state, lecture]);
 
   @override
-  Future<void> close() {
-    _hallSub.cancel();
-    _dateSub.cancel();
+  Future<void> close() async {
+    await _hallSub.cancel();
+    await _dateSub.cancel();
     return super.close();
   }
 }

@@ -31,7 +31,6 @@ class ScheduleRemoteDataSourceImpl implements ScheduleRemoteDataSource {
   @override
   Future<List<HallModel>> getHalls() async {
     final snap = await _halls.where('isActive', isEqualTo: true).get();
-    // الترتيب في الـ client عشان منحتاجش composite index
     return snap.docs.map((d) => HallModel.fromMap(d.id, d.data())).toList()
       ..sort((a, b) => a.name.compareTo(b.name));
   }

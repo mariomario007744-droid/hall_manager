@@ -541,6 +541,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} levels'**
   String levelsCount(int count);
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @noHalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No halls available'**
+  String get noHalls;
+
+  /// No description provided for @scheduleNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get scheduleNetworkError;
+
+  /// No description provided for @scheduleGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while loading the schedule.'**
+  String get scheduleGenericError;
 }
 
 class _AppLocalizationsDelegate

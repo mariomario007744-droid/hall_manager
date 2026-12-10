@@ -99,5 +99,10 @@
 "@levelLabel": { "placeholders": { "level": { "type": "int" } } },
 "levelsCount": "{count} levels",
 "@levelsCount": { "placeholders": { "count": { "type": "int" } } },
-"fixedModeNote": "Devices stay at their current settings. Readings are simulated."
+"fixedModeNote": "Devices stay at their current settings. Readings are simulated.",
+
+"retry": "Retry",
+"noHalls": "No halls available",
+"scheduleNetworkError": "Check your internet connection and try again.",
+"scheduleGenericError": "Something went wrong while loading the schedule."
 }
