@@ -1,38 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
-import 'package:hall_manager/features/overview/presentation/models/level_device_state.dart';
+import 'package:hall_manager/features/overview/domain/entities/device_levels.dart';
 
 class LevelSelector extends StatelessWidget {
-  const LevelSelector({
-    super.key,
-    required this.level,
-    required this.enabled,
-    required this.onSelected,
-  });
+  const LevelSelector({super.key, required this.level, required this.onSelected});
 
   final int level;
-  final bool enabled;
   final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    return Opacity(
-      opacity: enabled ? 1 : 0.4,
-      child: Row(
-        children: [
-          for (var i = 1; i <= LevelDeviceState.maxLevel; i++) ...[
-            if (i > 1) const SizedBox(width: 8),
-            Expanded(
-              child: _LevelSegment(
-                value: i,
-                selected: i == level,
-                onTap: enabled ? () => onSelected(i) : null,
-              ),
+    return Row(
+      children: [
+        for (var i = 1; i <= DeviceLevels.max; i++) ...[
+          if (i > 1) const SizedBox(width: 8),
+          Expanded(
+            child: _LevelSegment(
+              value: i,
+              selected: i == level,
+              onTap: () => onSelected(i),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 }

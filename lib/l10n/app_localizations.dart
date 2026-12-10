@@ -425,13 +425,13 @@ abstract class AppLocalizations {
   /// No description provided for @fixedModeNote.
   ///
   /// In en, this message translates to:
-  /// **'Devices stay at their current settings. Readings are simulated.'**
+  /// **'Automatic mode is on. Readings update live.'**
   String get fixedModeNote;
 
   /// No description provided for @dynamicModeNote.
   ///
   /// In en, this message translates to:
-  /// **'Sensor readings and automated actions are simulated. No real hardware is connected.'**
+  /// **'Manual mode is on. Changes apply to the room immediately.'**
   String get dynamicModeNote;
 
   /// No description provided for @lectureHall.
@@ -565,6 +565,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong while loading the schedule.'**
   String get scheduleGenericError;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @overviewLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load room data.'**
+  String get overviewLoadError;
+
+  /// No description provided for @controlWriteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the command. Try again.'**
+  String get controlWriteError;
 }
 
 class _AppLocalizationsDelegate

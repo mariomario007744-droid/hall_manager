@@ -1,23 +1,15 @@
-import 'package:equatable/equatable.dart';
-
-abstract class HallState extends Equatable {
-  const HallState({
-    required this.title,
-    required this.subtitle,
-    required this.hint,
-  });
-  final String title;
-  final String subtitle;
-  final String hint;
-  @override
-  List<Object?> get props => [];
+sealed class HallModeState {
+  const HallModeState();
 }
 
-final class HallFixedMode extends HallState {
-  const HallFixedMode({required super.title, required super.subtitle, required super.hint});
-
+final class HallModeLoading extends HallModeState {
+  const HallModeLoading();
 }
 
-final class HallDynamicMode extends HallState {
-  const HallDynamicMode({required super.title, required super.subtitle, required super.hint});
+final class HallFixedMode extends HallModeState {
+  const HallFixedMode();
+}
+
+final class HallDynamicMode extends HallModeState {
+  const HallDynamicMode();
 }

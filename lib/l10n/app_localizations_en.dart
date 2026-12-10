@@ -181,12 +181,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brightness => 'Brightness';
 
   @override
-  String get fixedModeNote =>
-      'Devices stay at their current settings. Readings are simulated.';
+  String get fixedModeNote => 'Automatic mode is on. Readings update live.';
 
   @override
   String get dynamicModeNote =>
-      'Sensor readings and automated actions are simulated. No real hardware is connected.';
+      'Manual mode is on. Changes apply to the room immediately.';
 
   @override
   String get lectureHall => 'Lecture hall';
@@ -277,4 +276,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scheduleGenericError =>
       'Something went wrong while loading the schedule.';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get overviewLoadError => 'Couldn\'t load room data.';
+
+  @override
+  String get controlWriteError => 'Couldn\'t send the command. Try again.';
 }

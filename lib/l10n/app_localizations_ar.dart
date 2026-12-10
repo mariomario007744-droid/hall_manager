@@ -180,12 +180,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get brightness => 'السطوع';
 
   @override
-  String get fixedModeNote =>
-      'تبقى الأجهزة على إعداداتها الحالية. القراءات محاكاة.';
+  String get fixedModeNote => 'الوضع التلقائي مفعّل. القراءات تتحدث مباشرة.';
 
   @override
   String get dynamicModeNote =>
-      'قراءات الحساسات والإجراءات التلقائية محاكاة. لا يوجد جهاز حقيقي متصل.';
+      'الوضع اليدوي مفعّل. التغييرات تُطبّق على القاعة فوراً.';
 
   @override
   String get lectureHall => 'القاعة';
@@ -282,4 +281,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scheduleGenericError => 'حدث خطأ أثناء تحميل الجدول.';
+
+  @override
+  String get off => 'مغلق';
+
+  @override
+  String get overviewLoadError => 'تعذّر تحميل بيانات القاعة.';
+
+  @override
+  String get controlWriteError => 'تعذّر إرسال الأمر. حاول مرة أخرى.';
 }

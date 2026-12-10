@@ -11,8 +11,10 @@ class ModeSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HallModeCubit, HallState>(
+    return BlocBuilder<HallModeCubit, HallModeState>(
       builder: (context, state) {
+        final cubit = context.read<HallModeCubit>();
+
         return Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
@@ -24,12 +26,12 @@ class ModeSwitcher extends StatelessWidget {
               ModeOption(
                 label: context.l10n.fixedMode,
                 selected: state is HallFixedMode,
-                onTap: () => context.read<HallModeCubit>().select(),
+                onTap: cubit.selectFixed,
               ),
               ModeOption(
                 label: context.l10n.dynamicMode,
                 selected: state is HallDynamicMode,
-                onTap: () => context.read<HallModeCubit>().select(),
+                onTap: cubit.selectDynamic,
               ),
             ],
           ),

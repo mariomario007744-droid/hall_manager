@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hall_manager/core/l10n/l10n_x.dart';
+import 'package:hall_manager/core/di/injection_container.dart';
+import 'package:hall_manager/features/overview/domain/use_cases/overview_use_cases.dart';
 import 'package:hall_manager/features/overview/presentation/controller/hall_mode_cubit/hall_mode_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/lights_cubit/lights_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/manual_controls_cubit/manual_controls_cubit.dart';
+import 'package:hall_manager/features/overview/presentation/controller/room_control_cubit/room_control_cubit.dart';
+import 'package:hall_manager/features/overview/presentation/controller/room_status_cubit/room_status_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/ventilation_cubit/ventilation_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/hall_operating_mode_card.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/overview_body.dart';
@@ -16,10 +19,20 @@ class OverviewView extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => HallModeCubit(l10n: context.l10n)),
-        BlocProvider(create: (_) => LightsCubit()),
-        BlocProvider(create: (_) => ManualControlsCubit()),
-        BlocProvider(create: (_) => VentilationCubit()),
+        BlocProvider(
+          create: (_) => RoomStatusCubit(getIt<WatchRoomStatusUseCase>()),
+        ),
+        BlocProvider(
+          create: (_) => RoomControlCubit(
+            watch: getIt<WatchRoomControlUseCase>(),
+            setMode: getIt<SetControlModeUseCase>(),
+            setLight: getIt<SetLightLevelUseCase>(),
+            setFan: getIt<SetFanLevelUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => HallModeCubit(context.read<RoomControlCubit>()),
+        ),
       ],
       child: SafeArea(
         child: SingleChildScrollView(

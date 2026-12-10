@@ -1,6 +1,6 @@
-// widgets/hall_operating_mode_card.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
@@ -15,9 +15,22 @@ class HallOperatingModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final extra = context.extra;
-
-    return BlocBuilder<HallModeCubit, HallState>(
+    final l10n = context.l10n;
+    return BlocBuilder<HallModeCubit, HallModeState>(
       builder: (context, state) {
+            final (title, subtitle, hint) = switch (state) {
+      HallDynamicMode() => (
+        l10n.dynamicMode,
+        l10n.dynamicModeSubtitle,
+        l10n.automationHint,
+      ),
+      HallFixedMode() || HallModeLoading() => (
+        l10n.fixedMode,
+        l10n.fixedModeSubtitle,
+        l10n.fixedModeHint,
+      ),
+    };
+
         return Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -41,7 +54,7 @@ class HallOperatingModeCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                state.title,
+                title,
                 style: Styles.fontSize24.copyWith(
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
@@ -49,14 +62,14 @@ class HallOperatingModeCard extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                state.subtitle,
+                subtitle,
                 style: Styles.fontSize14.copyWith(color: extra.heroTextMuted),
               ),
               const SizedBox(height: 16),
               const ModeSwitcher(),
               const SizedBox(height: 14),
               Text(
-                state.hint,
+                hint,
                 style: Styles.fontSize12.copyWith(
                   fontWeight: FontWeight.w400,
                   color: extra.heroTextMuted,

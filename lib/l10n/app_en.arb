@@ -104,5 +104,13 @@
 "retry": "Retry",
 "noHalls": "No halls available",
 "scheduleNetworkError": "Check your internet connection and try again.",
-"scheduleGenericError": "Something went wrong while loading the schedule."
+"scheduleGenericError": "Something went wrong while loading the schedule.",
+
+
+
+"off": "Off",
+"overviewLoadError": "Couldn't load room data.",
+"controlWriteError": "Couldn't send the command. Try again.",
+"fixedModeNote": "Automatic mode is on. Readings update live.",
+"dynamicModeNote": "Manual mode is on. Changes apply to the room immediately."
 }
