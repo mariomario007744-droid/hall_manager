@@ -41,7 +41,7 @@ class ScreenHeader extends StatelessWidget {
             ],
           ),
         ),
-        NotificationButton(onTap: onNotificationsTap),
+        NotificationButton(),
       ],
     );
   }

@@ -132,5 +132,13 @@
 "confirm": "Confirm",
 "support": "Support",
 "reportAProblem": "Report a problem",
-"reportProblemDescription": "Tell support what happened and where you saw the issue."
+"reportProblemDescription": "Tell support what happened and where you saw the issue.",
+
+
+"notifications": "Notifications",
+"today": "Today",
+"markAllRead": "Mark all as read",
+"allCaughtUp": "All caught up",
+"allNotificationsRead": "All notifications read",
+"recentAlertsAvailable": "Recent alerts are still available below."
 }

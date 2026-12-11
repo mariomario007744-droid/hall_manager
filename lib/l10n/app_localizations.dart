@@ -673,6 +673,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tell support what happened and where you saw the issue.'**
   String get reportProblemDescription;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllRead;
+
+  /// No description provided for @allCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get allCaughtUp;
+
+  /// No description provided for @allNotificationsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'All notifications read'**
+  String get allNotificationsRead;
+
+  /// No description provided for @recentAlertsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent alerts are still available below.'**
+  String get recentAlertsAvailable;
 }
 
 class _AppLocalizationsDelegate

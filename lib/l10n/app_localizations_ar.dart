@@ -336,4 +336,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportProblemDescription =>
       'أخبر فريق الدعم بما حدث وأين لاحظت المشكلة.';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get markAllRead => 'تعليم الكل كمقروء';
+
+  @override
+  String get allCaughtUp => 'تمت قراءة الكل';
+
+  @override
+  String get allNotificationsRead => 'تمت قراءة كل الإشعارات';
+
+  @override
+  String get recentAlertsAvailable =>
+      'التنبيهات الحديثة ما زالت متاحة بالأسفل.';
 }

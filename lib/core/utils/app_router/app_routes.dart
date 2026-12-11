@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:hall_manager/core/utils/app_router/app_route_names.dart';
 import 'package:hall_manager/core/widgets/bottom_nav/main_shell.dart';
+import 'package:hall_manager/features/notifications/presentation/views/notifications_view.dart';
 import 'package:hall_manager/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:hall_manager/features/overview/presentation/views/overview_view.dart';
 import 'package:hall_manager/features/auth/presentation/views/login_view.dart';
@@ -99,6 +100,11 @@ abstract class AppRoutes {
       name: AppRouteNames.onboarding,
       path: AppRoutePaths.onboarding,
       builder: (context, state) => const OnboardingView(),
+    ),
+    GoRoute(
+      name: AppRouteNames.notifications,
+      path: AppRoutePaths.notifications,
+      builder: (context, state) => const NotificationsView(),
     ),
   ];
 }

@@ -11,7 +11,7 @@ static const String onboarding = "onboarding";
   static const String profile = "profile";
   static const String editProfile = "editProfile";
   static const String helpSupport = "helpSupport";
-
+  static const String notifications = "notifications";
 }
 
 abstract class AppRoutePaths {
@@ -27,5 +27,6 @@ abstract class AppRoutePaths {
   static const String profile = "/profile";
   static const String editProfile = "/edit-profile";
   static const String helpSupport = "/help-support";
+  static const String notifications = "/notifications";
 
 }

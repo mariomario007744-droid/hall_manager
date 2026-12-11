@@ -1,1 +1,39 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"smart-lecture-hall","appId":"1:203736807760:android:8e0a5b43e641404258d455","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"smart-lecture-hall","configurations":{"android":"1:203736807760:android:8e0a5b43e641404258d455","ios":"1:203736807760:ios:939e1f984b31e0c058d455","macos":"1:203736807760:ios:939e1f984b31e0c058d455","web":"1:203736807760:web:99e422fdf87324c258d455","windows":"1:203736807760:web:ecc77844c212cbbc58d455"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "smart-lecture-hall",
+          "appId": "1:203736807760:android:8e0a5b43e641404258d455",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "smart-lecture-hall",
+          "configurations": {
+            "android": "1:203736807760:android:8e0a5b43e641404258d455",
+            "ios": "1:203736807760:ios:939e1f984b31e0c058d455",
+            "macos": "1:203736807760:ios:939e1f984b31e0c058d455",
+            "web": "1:203736807760:web:99e422fdf87324c258d455",
+            "windows": "1:203736807760:web:ecc77844c212cbbc58d455"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ]
+}

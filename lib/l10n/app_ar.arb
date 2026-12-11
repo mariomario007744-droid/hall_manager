@@ -117,5 +117,13 @@
 "confirm": "تأكيد",
 "support": "الدعم",
 "reportAProblem": "الإبلاغ عن مشكلة",
-"reportProblemDescription": "أخبر فريق الدعم بما حدث وأين لاحظت المشكلة."
+"reportProblemDescription": "أخبر فريق الدعم بما حدث وأين لاحظت المشكلة.",
+
+
+"notifications": "الإشعارات",
+"today": "اليوم",
+"markAllRead": "تعليم الكل كمقروء",
+"allCaughtUp": "تمت قراءة الكل",
+"allNotificationsRead": "تمت قراءة كل الإشعارات",
+"recentAlertsAvailable": "التنبيهات الحديثة ما زالت متاحة بالأسفل."
 }
