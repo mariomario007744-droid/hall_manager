@@ -97,5 +97,25 @@
 "overviewLoadError": "تعذّر تحميل بيانات القاعة.",
 "controlWriteError": "تعذّر إرسال الأمر. حاول مرة أخرى.",
 "fixedModeNote": "الوضع التلقائي مفعّل. القراءات تتحدث مباشرة.",
-"dynamicModeNote": "الوضع اليدوي مفعّل. التغييرات تُطبّق على القاعة فوراً."
+"dynamicModeNote": "الوضع اليدوي مفعّل. التغييرات تُطبّق على القاعة فوراً.",
+
+
+"settingsGeneral": "عام",
+"profileRoleInstructor": "مدرّس",
+"notifications": "الإشعارات",
+"notificationsSubtitle": "تنبيهات القاعة وتذكيرات المحاضرات",
+"darkAppearance": "المظهر الداكن",
+"language": "اللغة",
+
+
+"chooseLanguage": "اختر اللغة",
+"languageSystem": "لغة الجهاز",
+"logOut": "تسجيل الخروج",
+"logOut": "تسجيل الخروج",
+"logOutConfirmation": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+"cancel": "إلغاء",
+"confirm": "تأكيد",
+"support": "الدعم",
+"reportAProblem": "الإبلاغ عن مشكلة",
+"reportProblemDescription": "أخبر فريق الدعم بما حدث وأين لاحظت المشكلة."
 }

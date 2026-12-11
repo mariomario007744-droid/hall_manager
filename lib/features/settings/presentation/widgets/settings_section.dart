@@ -1,47 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:hall_manager/core/theme/app_colors.dart';
+import 'package:hall_manager/core/theme/theme_x.dart';
 
 class SettingsSection extends StatelessWidget {
-  const SettingsSection({
-    super.key,
-    this.title,
-    required this.children,
-    this.margin = const EdgeInsets.only(bottom: 24),
-  });
+  const SettingsSection({super.key, required this.children});
 
-  final String? title;
   final List<Widget> children;
-  final EdgeInsetsGeometry margin;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: margin,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (title != null) ...[
-            Text(
-              title!,
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.border, width: 1),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(mainAxisSize: MainAxisSize.min, children: children),
+    final items = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) {
+        items.add(
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Divider(color: context.colors.outline, height: 1),
           ),
-        ],
+        );
+      }
+      items.add(children[i]);
+    }
+
+    return Material(
+      color: context.colors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: context.colors.outline),
       ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(children: items),
     );
   }
 }

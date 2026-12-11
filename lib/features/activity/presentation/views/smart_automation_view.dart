@@ -157,7 +157,6 @@ class _SmartAutomationViewState extends State<SmartAutomationView> {
 
               // Rules Card Container
               SettingsSection(
-                margin: EdgeInsets.zero,
                 children: List.generate(_rules.length, (index) {
                   final rule = _rules[index];
                   final isLast = index == _rules.length - 1;

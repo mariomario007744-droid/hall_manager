@@ -290,4 +290,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get controlWriteError => 'تعذّر إرسال الأمر. حاول مرة أخرى.';
+
+  @override
+  String get settingsGeneral => 'عام';
+
+  @override
+  String get profileRoleInstructor => 'مدرّس';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get notificationsSubtitle => 'تنبيهات القاعة وتذكيرات المحاضرات';
+
+  @override
+  String get darkAppearance => 'المظهر الداكن';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get chooseLanguage => 'اختر اللغة';
+
+  @override
+  String get languageSystem => 'لغة الجهاز';
+
+  @override
+  String get logOut => 'تسجيل الخروج';
+
+  @override
+  String get logOutConfirmation => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get support => 'الدعم';
+
+  @override
+  String get reportAProblem => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get reportProblemDescription =>
+      'أخبر فريق الدعم بما حدث وأين لاحظت المشكلة.';
 }

@@ -75,7 +75,6 @@ class AppGuideView extends StatelessWidget {
 
               // Guide Steps Section
               SettingsSection(
-                margin: EdgeInsets.zero,
                 children: List.generate(steps.length, (index) {
                   final step = steps[index];
                   final isLast = index == steps.length - 1;

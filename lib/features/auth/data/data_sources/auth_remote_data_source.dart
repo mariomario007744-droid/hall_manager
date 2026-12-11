@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:hall_manager/features/auth/data/models/user_model.dart';
+import 'package:hall_manager/core/utils/models/user_model.dart';
 import 'package:hall_manager/features/auth/domain/entities/user_role.dart';
 
 abstract class AuthRemoteDataSource {

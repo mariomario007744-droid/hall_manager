@@ -81,4 +81,18 @@ class AppExtraColors extends ThemeExtension<AppExtraColors> {
       heroAccent: Color.lerp(heroAccent, other.heroAccent, t)!,
     );
   }
+
+
+  static const dark = AppExtraColors(
+  primaryBorder: AppColors.darkPrimaryBorder,
+  textHint: AppColors.darkTextHint,
+  subtle: AppColors.darkSubtle,
+  success: AppColors.darkSuccess,
+  successAccent: AppColors.darkSuccessAccent,
+  successBg: AppColors.darkSuccessBg,
+  errorBorder: AppColors.darkErrorBorder,
+  heroTextMuted: AppColors.darkHeroTextMuted,
+  heroSegment: AppColors.darkHeroSegment,
+  heroAccent: AppColors.darkHeroAccent,
+);
 }

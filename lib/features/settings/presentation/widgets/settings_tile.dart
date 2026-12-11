@@ -1,131 +1,71 @@
 import 'package:flutter/material.dart';
-import 'package:hall_manager/core/theme/app_colors.dart';
+import 'package:hall_manager/core/theme/theme_x.dart';
+import 'package:hall_manager/core/utils/text_style.dart';
 
 class SettingsTile extends StatelessWidget {
   const SettingsTile({
     super.key,
+    required this.icon,
     required this.title,
+    required this.trailing,
     this.subtitle,
-    this.icon,
-    this.iconWidget,
-    this.iconBgColor,
-    this.iconColor,
-    this.valueText,
-    this.trailing,
     this.onTap,
-    this.showDivider = false,
-    this.titleColor,
+    this.isReadIcon = false,
   });
 
+  final IconData icon;
   final String title;
   final String? subtitle;
-  final IconData? icon;
-  final Widget? iconWidget;
-  final Color? iconBgColor;
-  final Color? iconColor;
-  final String? valueText;
-  final Widget? trailing;
+  final Widget trailing;
   final VoidCallback? onTap;
-  final bool showDivider;
-  final Color? titleColor;
-
+  final bool isReadIcon;
   @override
   Widget build(BuildContext context) {
-    Widget content = InkWell(
+    return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            if (iconWidget != null) ...[
-              iconWidget!,
-              const SizedBox(width: 14),
-            ] else if (icon != null) ...[
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: iconBgColor ?? const Color(0xFFF0EDFF),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Center(
-                  child: Icon(
-                    icon,
-                    size: 20,
-                    color: iconColor ?? AppColors.primary,
-                  ),
-                ),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color:isReadIcon?context.colors.errorContainer : context.colors.primaryContainer,
+                borderRadius: BorderRadius.circular(12),
               ),
-              const SizedBox(width: 14),
-            ],
+              child: Icon(icon, size: 20, color:isReadIcon?context.colors.error : context.colors.primary),
+            ),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      fontSize: 15,
+                    style: Styles.fontSize14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: titleColor ?? AppColors.textPrimary,
+                      color: context.colors.onSurface,
                     ),
                   ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
                     Text(
                       subtitle!,
-                      style: const TextStyle(
-                        fontSize: 12,
+                      style: Styles.fontSize12.copyWith(
                         fontWeight: FontWeight.w400,
-                        color: AppColors.textSecondary,
+                        color: context.extra.textHint,
                       ),
                     ),
                   ],
                 ],
               ),
             ),
-            if (valueText != null) ...[
-              const SizedBox(width: 8),
-              Text(
-                valueText!,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textHint,
-                ),
-              ),
-            ],
-            if (trailing != null) ...[
-              const SizedBox(width: 8),
-              trailing!,
-            ] else if (onTap != null && valueText == null) ...[
-              const SizedBox(width: 8),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: titleColor ?? AppColors.textHint,
-                size: 20,
-              ),
-            ],
+            const SizedBox(width: 12),
+            trailing,
           ],
         ),
       ),
     );
-
-    if (showDivider) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          content,
-          const Padding(
-            padding: EdgeInsets.only(left: 70, right: 16),
-            child: Divider(height: 1, color: AppColors.border),
-          ),
-        ],
-      );
-    }
-
-    return content;
   }
 }

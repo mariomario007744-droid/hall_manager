@@ -5,5 +5,5 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class LocaleCubit extends Cubit<Locale?> {
   LocaleCubit() : super(null);
 
-  void setLocale(Locale? locale) => emit(locale);
+  void select(Locale? locale) => emit(locale);
 }

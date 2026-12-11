@@ -112,5 +112,25 @@
 "overviewLoadError": "Couldn't load room data.",
 "controlWriteError": "Couldn't send the command. Try again.",
 "fixedModeNote": "Automatic mode is on. Readings update live.",
-"dynamicModeNote": "Manual mode is on. Changes apply to the room immediately."
+"dynamicModeNote": "Manual mode is on. Changes apply to the room immediately.",
+
+
+"settingsGeneral": "General",
+"profileRoleInstructor": "Instructor",
+"notifications": "Notifications",
+"notificationsSubtitle": "Room alerts and lecture reminders",
+"darkAppearance": "Dark appearance",
+"language": "Language",
+
+
+"chooseLanguage": "Choose language",
+"languageSystem": "Device language",
+"logOut": "Log out",
+"logOut": "Log out",
+"logOutConfirmation": "Are you sure you want to log out?",
+"cancel": "Cancel",
+"confirm": "Confirm",
+"support": "Support",
+"reportAProblem": "Report a problem",
+"reportProblemDescription": "Tell support what happened and where you saw the issue."
 }

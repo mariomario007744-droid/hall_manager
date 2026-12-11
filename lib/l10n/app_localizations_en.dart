@@ -285,4 +285,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get controlWriteError => 'Couldn\'t send the command. Try again.';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get profileRoleInstructor => 'Instructor';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsSubtitle => 'Room alerts and lecture reminders';
+
+  @override
+  String get darkAppearance => 'Dark appearance';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get chooseLanguage => 'Choose language';
+
+  @override
+  String get languageSystem => 'Device language';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get logOutConfirmation => 'Are you sure you want to log out?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get support => 'Support';
+
+  @override
+  String get reportAProblem => 'Report a problem';
+
+  @override
+  String get reportProblemDescription =>
+      'Tell support what happened and where you saw the issue.';
 }

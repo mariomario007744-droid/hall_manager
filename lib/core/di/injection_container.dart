@@ -17,6 +17,10 @@ import 'package:hall_manager/features/auth/data/data_sources/auth_remote_data_so
 import 'package:hall_manager/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:hall_manager/features/auth/domain/repos/auth_repo.dart';
 import 'package:hall_manager/features/auth/presentation/controller/login_cubit/login_cubit.dart';
+import 'package:hall_manager/features/splash/data/data_sources/splash_remote_data_source.dart';
+import 'package:hall_manager/features/splash/data/repo/splash_repo.dart';
+import 'package:hall_manager/features/splash/data/repo/splash_repo_impl.dart';
+import 'package:hall_manager/features/splash/presentation/controller/session_cubit/session_cubit.dart';
 
 
 final GetIt getIt = GetIt.instance;
@@ -53,5 +57,13 @@ getIt.registerLazySingleton(() => WatchRoomControlUseCase(getIt()));
 getIt.registerLazySingleton(() => SetControlModeUseCase(getIt()));
 getIt.registerLazySingleton(() => SetLightLevelUseCase(getIt()));
 getIt.registerLazySingleton(() => SetFanLevelUseCase(getIt()));
+
+ getIt.registerLazySingleton<SplashRemoteDataSource>(
+  () => SplashRemoteDataSourceImpl( FirebaseAuth.instance,FirebaseFirestore.instance,),
+);
+  getIt.registerLazySingleton<SplashRepo>(
+  () => SplashRepoImpl(getIt<SplashRemoteDataSource>()),
+);
+getIt.registerFactory<SessionCubit>(() => SessionCubit(splashRepo: getIt<SplashRepo>()));
 
 }
