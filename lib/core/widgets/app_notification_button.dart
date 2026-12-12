@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hall_manager/core/theme/app_colors.dart';
-import 'package:hall_manager/features/activity/presentation/views/notifications_view.dart';
+import 'package:hall_manager/core/utils/app_router/app_route_names.dart';
 
 class AppNotificationButton extends StatelessWidget {
   const AppNotificationButton({super.key, this.onTap});
@@ -13,7 +14,7 @@ class AppNotificationButton extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         InkWell(
-          onTap: onTap ?? () => showNotificationsSheet(context),
+          onTap: onTap ?? () => context.pushNamed(AppRouteNames.notifications),
           borderRadius: BorderRadius.circular(22),
           child: Container(
             width: 44,

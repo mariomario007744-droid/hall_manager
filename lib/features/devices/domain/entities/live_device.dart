@@ -1,0 +1,1 @@
+enum LiveDevice { light, fan }

@@ -125,5 +125,24 @@
 "markAllRead": "تعليم الكل كمقروء",
 "allCaughtUp": "تمت قراءة الكل",
 "allNotificationsRead": "تمت قراءة كل الإشعارات",
-"recentAlertsAvailable": "التنبيهات الحديثة ما زالت متاحة بالأسفل."
+"recentAlertsAvailable": "التنبيهات الحديثة ما زالت متاحة بالأسفل.",
+
+
+"categoryAll": "كل الأجهزة",
+"categoryLighting": "الإضاءة",
+"categoryClimate": "المناخ",
+"roomDevices": "أجهزة القاعة",
+"devicesSummary": "{total} أجهزة · {powered} تعمل",
+"controlsLockedHint": "عناصر التحكم مقفلة أثناء المحاضرة الجارية.",
+
+"reportProblem": "الإبلاغ عن مشكلة",
+"reportProblemSubtitle": "أخبر فريق الدعم بما حدث وأين لاحظت المشكلة.",
+"reportLabel": "صف المشكلة",
+"reportHint": "ماذا حدث؟ اذكر القاعة والوقت إن أمكن.",
+"sendReport": "إرسال البلاغ",
+"reportSent": "تم إرسال البلاغ. شكراً لك.",
+"reportEmptyError": "من فضلك اكتب وصف المشكلة أولاً.",
+"reportNetworkError": "تحقق من اتصال الإنترنت وحاول مرة أخرى.",
+"reportAuthError": "من فضلك سجّل الدخول مرة أخرى لإرسال البلاغ.",
+"reportGenericError": "تعذّر إرسال البلاغ. حاول مرة أخرى."
 }

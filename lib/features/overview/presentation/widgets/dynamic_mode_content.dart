@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/widgets/info_note.dart';
 import 'package:hall_manager/core/widgets/section_heading.dart';
-import 'package:hall_manager/features/overview/domain/entities/device_levels.dart';
+import 'package:hall_manager/core/constants/device_levels.dart';
 import 'package:hall_manager/features/overview/domain/entities/room_control.dart';
 import 'package:hall_manager/features/overview/presentation/controller/room_control_cubit/room_control_cubit.dart';
-import 'package:hall_manager/features/overview/presentation/widgets/level_control_card.dart';
+import 'package:hall_manager/core/widgets/level_control_card.dart';
 
 class DynamicModeContent extends StatelessWidget {
   const DynamicModeContent({super.key, required this.control});
@@ -27,7 +27,11 @@ class DynamicModeContent extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         LevelControlCard(
-          icon: Icons.lightbulb_outline,
+          icon: const Icon(
+            Icons.lightbulb_outline,
+            size: 20,
+            color: Colors.white,
+          ),
           title: l10n.mainLights,
           level: control.lightLevel,
           onToggle: cubit.toggleLight,
@@ -35,7 +39,11 @@ class DynamicModeContent extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         LevelControlCard(
-          icon: Icons.air,
+          icon: const Icon(
+            Icons.air,
+            size: 20,
+            color: Colors.white,
+          ),
           title: l10n.ventilation,
           level: control.fanLevel,
           onToggle: cubit.toggleFan,

@@ -140,5 +140,30 @@
 "markAllRead": "Mark all as read",
 "allCaughtUp": "All caught up",
 "allNotificationsRead": "All notifications read",
-"recentAlertsAvailable": "Recent alerts are still available below."
+"recentAlertsAvailable": "Recent alerts are still available below.",
+
+
+"categoryAll": "All devices",
+"categoryLighting": "Lighting",
+"categoryClimate": "Climate",
+"roomDevices": "Room devices",
+"devicesSummary": "{total} devices · {powered} powered on",
+"@devicesSummary": {
+  "placeholders": {
+    "total": { "type": "int" },
+    "powered": { "type": "int" }
+  }
+},
+"controlsLockedHint": "Controls are locked during an active lecture.",
+
+"reportProblem": "Report a problem",
+"reportProblemSubtitle": "Tell the support team what happened and where.",
+"reportLabel": "Describe the problem",
+"reportHint": "What happened? Include the hall and the time if you can.",
+"sendReport": "Send report",
+"reportSent": "Report sent. Thank you.",
+"reportEmptyError": "Please describe the problem first.",
+"reportNetworkError": "Check your internet connection and try again.",
+"reportAuthError": "Please sign in again to send a report.",
+"reportGenericError": "Couldn't send the report. Try again."
 }

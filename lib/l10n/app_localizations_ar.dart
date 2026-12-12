@@ -352,4 +352,55 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recentAlertsAvailable =>
       'التنبيهات الحديثة ما زالت متاحة بالأسفل.';
+
+  @override
+  String get categoryAll => 'كل الأجهزة';
+
+  @override
+  String get categoryLighting => 'الإضاءة';
+
+  @override
+  String get categoryClimate => 'المناخ';
+
+  @override
+  String get roomDevices => 'أجهزة القاعة';
+
+  @override
+  String devicesSummary(int total, int powered) {
+    return '$total أجهزة · $powered تعمل';
+  }
+
+  @override
+  String get controlsLockedHint => 'عناصر التحكم مقفلة أثناء المحاضرة الجارية.';
+
+  @override
+  String get reportProblem => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get reportProblemSubtitle =>
+      'أخبر فريق الدعم بما حدث وأين لاحظت المشكلة.';
+
+  @override
+  String get reportLabel => 'صف المشكلة';
+
+  @override
+  String get reportHint => 'ماذا حدث؟ اذكر القاعة والوقت إن أمكن.';
+
+  @override
+  String get sendReport => 'إرسال البلاغ';
+
+  @override
+  String get reportSent => 'تم إرسال البلاغ. شكراً لك.';
+
+  @override
+  String get reportEmptyError => 'من فضلك اكتب وصف المشكلة أولاً.';
+
+  @override
+  String get reportNetworkError => 'تحقق من اتصال الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get reportAuthError => 'من فضلك سجّل الدخول مرة أخرى لإرسال البلاغ.';
+
+  @override
+  String get reportGenericError => 'تعذّر إرسال البلاغ. حاول مرة أخرى.';
 }

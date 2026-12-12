@@ -347,4 +347,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recentAlertsAvailable =>
       'Recent alerts are still available below.';
+
+  @override
+  String get categoryAll => 'All devices';
+
+  @override
+  String get categoryLighting => 'Lighting';
+
+  @override
+  String get categoryClimate => 'Climate';
+
+  @override
+  String get roomDevices => 'Room devices';
+
+  @override
+  String devicesSummary(int total, int powered) {
+    return '$total devices · $powered powered on';
+  }
+
+  @override
+  String get controlsLockedHint =>
+      'Controls are locked during an active lecture.';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get reportProblemSubtitle =>
+      'Tell the support team what happened and where.';
+
+  @override
+  String get reportLabel => 'Describe the problem';
+
+  @override
+  String get reportHint =>
+      'What happened? Include the hall and the time if you can.';
+
+  @override
+  String get sendReport => 'Send report';
+
+  @override
+  String get reportSent => 'Report sent. Thank you.';
+
+  @override
+  String get reportEmptyError => 'Please describe the problem first.';
+
+  @override
+  String get reportNetworkError =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get reportAuthError => 'Please sign in again to send a report.';
+
+  @override
+  String get reportGenericError => 'Couldn\'t send the report. Try again.';
 }

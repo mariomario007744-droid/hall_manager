@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/utils/text_style.dart';
-import 'package:hall_manager/features/devices/presentation/widgets/sub_header.dart';
+import 'package:hall_manager/core/widgets/section_heading.dart';
 import 'package:hall_manager/features/notifications/presentation/controller/notification_feed_cubit/notification_feed_cubit.dart';
 import 'package:hall_manager/features/notifications/presentation/models/notification_item.dart';
 import 'package:hall_manager/features/notifications/presentation/widgets/all_read_banner.dart';
@@ -29,9 +30,20 @@ class NotificationsView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SubHeader(
-                    title: l10n.notifications,
-                    showNotificationButton: false,
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: Icon(
+                          Icons.arrow_back,
+                        ),
+                        onPressed: () => context.pop(),
+                      ),
+                      Expanded(
+                        child: SectionHeading(
+                          title: l10n.notifications, actionLabel: '',
+                          ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 20),
                   Row(

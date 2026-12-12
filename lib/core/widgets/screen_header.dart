@@ -8,11 +8,9 @@ class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
     super.key,
     required this.title,
-    required this.onNotificationsTap,
   });
 
   final String title;
-  final VoidCallback? onNotificationsTap;
 
   @override
   Widget build(BuildContext context) {

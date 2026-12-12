@@ -1,5 +1,5 @@
 
-import 'package:hall_manager/features/notifications/presentation/models/notification_type.dart';
+import 'package:hall_manager/features/notifications/domain/entities/notification_type.dart';
 
 class AppNotification {
   final String id;

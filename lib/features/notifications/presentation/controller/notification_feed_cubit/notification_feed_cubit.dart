@@ -10,11 +10,9 @@ class NotificationFeedCubit extends Cubit<List<NotificationItem>> {
   NotificationFeedCubit({
     required WatchNotificationsUseCase watchFeed,
     required WatchReadNotificationIdsUseCase watchReads,
-    required MarkNotificationReadUseCase setRead,
-    required MarkAllNotificationsReadUseCase setAllRead,
-  }) : _setRead = setRead,
-       _setAllRead = setAllRead,
-       super(const []) {
+    required this._setRead,
+    required this._setAllRead,
+  }) : super(const []) {
     _feedSub = watchFeed().listen(
       (result) => result.fold((_) {}, (feed) {
         _feed = feed;

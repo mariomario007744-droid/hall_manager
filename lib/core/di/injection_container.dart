@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hall_manager/features/devices/domain/use_cases/watch_device_snapshot_use_case.dart';
 import 'package:hall_manager/features/notifications/data/data_sources/notification_remote_data_source.dart';
 import 'package:hall_manager/features/notifications/data/repos/notification_repo_impl.dart';
 import 'package:hall_manager/features/notifications/domain/repos/notification_repo.dart';
@@ -21,6 +22,10 @@ import 'package:hall_manager/features/auth/data/data_sources/auth_remote_data_so
 import 'package:hall_manager/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:hall_manager/features/auth/domain/repos/auth_repo.dart';
 import 'package:hall_manager/features/auth/presentation/controller/login_cubit/login_cubit.dart';
+import 'package:hall_manager/features/settings/data/data_sources/report_remote_data_source.dart';
+import 'package:hall_manager/features/settings/data/repos/report_repo_impl.dart';
+import 'package:hall_manager/features/settings/domain/repos/report_repo.dart';
+import 'package:hall_manager/features/settings/domain/use_cases/submit_report_use_case.dart';
 import 'package:hall_manager/features/splash/data/data_sources/splash_remote_data_source.dart';
 import 'package:hall_manager/features/splash/data/repo/splash_repo.dart';
 import 'package:hall_manager/features/splash/data/repo/splash_repo_impl.dart';
@@ -85,4 +90,13 @@ getIt.registerLazySingleton(() => WatchNotificationsUseCase(getIt()));
 getIt.registerLazySingleton(() => WatchReadNotificationIdsUseCase(getIt()));
 getIt.registerLazySingleton(() => MarkNotificationReadUseCase(getIt()));
 getIt.registerLazySingleton(() => MarkAllNotificationsReadUseCase(getIt()));
+
+getIt.registerLazySingleton(
+  () => WatchDeviceSnapshotUseCase(getIt<WatchRoomControlUseCase>(), getIt<WatchRoomStatusUseCase>()),
+);
+getIt.registerLazySingleton<ReportRemoteDataSource>(
+  () => ReportRemoteDataSourceImpl(FirebaseFirestore.instance, FirebaseAuth.instance),
+);
+getIt.registerLazySingleton<ReportRepo>(() => ReportRepoImpl(getIt()));
+getIt.registerLazySingleton(() => SubmitReportUseCase(getIt()));
 }

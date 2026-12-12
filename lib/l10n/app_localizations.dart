@@ -703,6 +703,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent alerts are still available below.'**
   String get recentAlertsAvailable;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All devices'**
+  String get categoryAll;
+
+  /// No description provided for @categoryLighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting'**
+  String get categoryLighting;
+
+  /// No description provided for @categoryClimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Climate'**
+  String get categoryClimate;
+
+  /// No description provided for @roomDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Room devices'**
+  String get roomDevices;
+
+  /// No description provided for @devicesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} devices · {powered} powered on'**
+  String devicesSummary(int total, int powered);
+
+  /// No description provided for @controlsLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls are locked during an active lecture.'**
+  String get controlsLockedHint;
+
+  /// No description provided for @reportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get reportProblem;
+
+  /// No description provided for @reportProblemSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the support team what happened and where.'**
+  String get reportProblemSubtitle;
+
+  /// No description provided for @reportLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get reportLabel;
+
+  /// No description provided for @reportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened? Include the hall and the time if you can.'**
+  String get reportHint;
+
+  /// No description provided for @sendReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get sendReport;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Thank you.'**
+  String get reportSent;
+
+  /// No description provided for @reportEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe the problem first.'**
+  String get reportEmptyError;
+
+  /// No description provided for @reportNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get reportNetworkError;
+
+  /// No description provided for @reportAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to send a report.'**
+  String get reportAuthError;
+
+  /// No description provided for @reportGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the report. Try again.'**
+  String get reportGenericError;
 }
 
 class _AppLocalizationsDelegate

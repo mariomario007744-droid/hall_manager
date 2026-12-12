@@ -50,7 +50,6 @@ class ScheduleView extends StatelessWidget {
             children: [
               ScreenHeader(
                 title: context.l10n.navSchedule,
-                onNotificationsTap: () {},
               ),
               const SizedBox(height: 20),
               const HallDropdown(),

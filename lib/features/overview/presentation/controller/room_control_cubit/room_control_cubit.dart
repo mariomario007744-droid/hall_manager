@@ -3,7 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/errors/overview_failure.dart';
 import 'package:hall_manager/features/overview/domain/entities/control_mode.dart';
-import 'package:hall_manager/features/overview/domain/entities/device_levels.dart';
+import 'package:hall_manager/core/constants/device_levels.dart';
 import 'package:hall_manager/features/overview/domain/entities/room_control.dart';
 import 'package:hall_manager/features/overview/domain/use_cases/overview_use_cases.dart';
 import 'package:hall_manager/features/overview/presentation/controller/room_control_cubit/room_control_state.dart';
@@ -11,15 +11,11 @@ import 'package:hall_manager/features/overview/presentation/controller/room_cont
 
 class RoomControlCubit extends Cubit<RoomControlState> {
   RoomControlCubit({
-    required WatchRoomControlUseCase watch,
-    required SetControlModeUseCase setMode,
-    required SetLightLevelUseCase setLight,
-    required SetFanLevelUseCase setFan,
-  }) : _watch = watch,
-       _setMode = setMode,
-       _setLight = setLight,
-       _setFan = setFan,
-       super(const RoomControlLoading()) {
+    required this._watch,
+    required this._setMode,
+    required this._setLight,
+    required this._setFan,
+  }) : super(const RoomControlLoading()) {
     _listen();
   }
 

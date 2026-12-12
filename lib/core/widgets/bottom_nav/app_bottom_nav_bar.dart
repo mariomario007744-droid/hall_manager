@@ -21,7 +21,6 @@ class AppBottomNavBar extends StatelessWidget {
       (Icons.home_outlined, l10n.navOverview),
       (Icons.desktop_windows_outlined, l10n.navDevices),
       (Icons.calendar_month_outlined, l10n.navSchedule),
-      (Icons.monitor_heart_outlined, l10n.navActivity),
       (Icons.settings_outlined, l10n.navSettings),
     ];
 

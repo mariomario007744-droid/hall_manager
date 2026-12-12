@@ -5,7 +5,6 @@ import 'package:hall_manager/features/overview/domain/use_cases/overview_use_cas
 import 'package:hall_manager/features/overview/presentation/controller/hall_mode_cubit/hall_mode_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/room_control_cubit/room_control_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/room_status_cubit/room_status_cubit.dart';
-import 'package:hall_manager/features/overview/presentation/controller/ventilation_cubit/ventilation_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/hall_operating_mode_card.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/overview_body.dart';
 import 'package:hall_manager/features/overview/presentation/widgets/overview_header.dart';

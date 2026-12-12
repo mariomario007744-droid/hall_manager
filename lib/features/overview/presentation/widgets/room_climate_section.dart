@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hall_manager/core/l10n/l10n_x.dart';
 import 'package:hall_manager/core/theme/theme_x.dart';
 import 'package:hall_manager/core/widgets/section_heading.dart';
-import 'package:hall_manager/features/overview/domain/entities/device_levels.dart';
+import 'package:hall_manager/core/constants/device_levels.dart';
 import 'package:hall_manager/features/overview/domain/entities/room_status.dart';
 import 'package:hall_manager/features/overview/presentation/controller/room_status_cubit/room_status_cubit.dart';
 import 'package:hall_manager/features/overview/presentation/controller/room_status_cubit/room_status_state.dart';

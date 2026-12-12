@@ -8,11 +8,10 @@ import 'package:hall_manager/features/schedule/presentation/controller/selected_
 
 class LectureDatesCubit extends Cubit<Set<DateTime>> {
   LectureDatesCubit({
-    required GetLectureDatesUseCase getDates,
+    required this._getDates,
     required HallSelectionCubit hallCubit,
     required SelectedDateCubit dateCubit,
-  }) : _getDates = getDates,
-       _hallCubit = hallCubit,
+  }) : _hallCubit = hallCubit,
        _dateCubit = dateCubit,
        super(const <DateTime>{}) {
     _hallSub = hallCubit.stream.listen((_) => reload());
