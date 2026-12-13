@@ -1,4 +1,4 @@
-import 'package:hall_manager/features/notifications/domain/entities/notification_type.dart';
+import 'package:hall_manager/features/notifications/presentation/models/notification_type.dart';
 
 class NotificationItem {
   final String id;
@@ -16,4 +16,13 @@ class NotificationItem {
     required this.time,
     required this.isRead,
   });
+
+  NotificationItem copyWith({bool? isRead}) => NotificationItem(
+    id: id,
+    type: type,
+    title: title,
+    subtitle: subtitle,
+    time: time,
+    isRead: isRead ?? this.isRead,
+  );
 }

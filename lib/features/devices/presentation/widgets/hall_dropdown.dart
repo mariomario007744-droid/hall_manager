@@ -7,7 +7,7 @@ import 'package:hall_manager/core/widgets/labeled_field.dart';
 class HallDropdown extends StatelessWidget {
   const HallDropdown({super.key});
 
-  static const List<String> _halls = ['Hall A-204'];
+  static const List<String> _halls = ['Hall A-204', 'Hall A-205', 'Hall A-206', 'Hall A-207'];
 
   @override
   Widget build(BuildContext context) {

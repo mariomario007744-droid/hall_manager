@@ -17,29 +17,29 @@ class SplashView extends StatelessWidget {
       child: MultiBlocListener(
         listeners: [
           BlocListener<SessionCubit, SessionState>(
-          listener: (context, state) {
-            if (state is SessionAuthenticated) {
-              context.goNamed(AppRouteNames.overview); // غيّر الاسم لاسم مسار الرئيسية عندك
-            } else if (state is SessionUnauthenticated) {
-              context.goNamed(AppRouteNames.onboarding);
-            }
-          },
-        ),
-        BlocListener<SplashCubit, bool>(
-          listenWhen: (_, done) => done,
-          listener: (context, done) {
-            if (!done) return;
-            final sessionState = context.read<SessionCubit>().state;
-            if (sessionState is SessionAuthenticated) {
-              context.goNamed(AppRouteNames.overview);
-            } else if (sessionState is SessionUnauthenticated) {
-              context.goNamed(AppRouteNames.onboarding);
-            }
-          },
-        ),
+            listener: (context, sessionState) {
+              final splashDone = context.read<SplashCubit>().state;
+              if (!splashDone) return; // لسه الـ splash شغال
+              _navigate(context, sessionState);
+            },
+          ),
+          BlocListener<SplashCubit, bool>(
+            listenWhen: (_, done) => done,
+            listener: (context, done) {
+              _navigate(context, context.read<SessionCubit>().state);
+            },
+          ),
         ],
         child: const Scaffold(body: SafeArea(child: SplashContent())),
       ),
     );
+  }
+
+  void _navigate(BuildContext context, SessionState state) {
+    if (state is SessionAuthenticated) {
+      context.goNamed(AppRouteNames.overview);
+    } else if (state is SessionUnauthenticated) {
+      context.goNamed(AppRouteNames.onboarding);
+    }
   }
 }

@@ -6,7 +6,6 @@ class SessionCubit extends Cubit<SessionState> {
   SessionCubit({required this.splashRepo}) : super(SessionChecking());
   final SplashRepo splashRepo;
 
-
   Future<void> checkSession() async {
     emit(SessionChecking());
     final result = await splashRepo.getCurrentUser();

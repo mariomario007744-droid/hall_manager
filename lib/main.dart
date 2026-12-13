@@ -8,7 +8,6 @@ import 'package:hall_manager/core/l10n/locale_cubit.dart';
 import 'package:hall_manager/core/theme/app_theme.dart';
 import 'package:hall_manager/core/theme/theme_cubit.dart';
 import 'package:hall_manager/core/utils/app_router/app_router.dart';
-import 'package:hall_manager/features/notifications/domain/use_cases/notification_use_cases.dart';
 import 'package:hall_manager/features/notifications/presentation/controller/notification_feed_cubit/notification_feed_cubit.dart';
 import 'package:hall_manager/features/splash/data/repo/splash_repo.dart';
 import 'package:hall_manager/features/splash/presentation/controller/session_cubit/session_cubit.dart';
@@ -43,14 +42,7 @@ class MyApp extends StatelessWidget {
           create: (context) =>
               SessionCubit(splashRepo: getIt<SplashRepo>())..checkSession(),
         ),
-        BlocProvider(
-          create: (_) => NotificationFeedCubit(
-            watchFeed: getIt<WatchNotificationsUseCase>(),
-            watchReads: getIt<WatchReadNotificationIdsUseCase>(),
-            setRead: getIt<MarkNotificationReadUseCase>(),
-            setAllRead: getIt<MarkAllNotificationsReadUseCase>(),
-          ),
-        ),
+        BlocProvider(create: (_) => NotificationFeedCubit()),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, state) {
